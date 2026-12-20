@@ -20,7 +20,7 @@
 
 ### `marked` (3.0.8 → 15.0.7)
 - **Decision**: `draft_pr_ready`
-- **Mutation Score**: 1% (3/3 killed)
+- **Mutation Score**: 100% (3/3 killed)
 - **Sonar Status**: `UNCONFIGURED`
 - **Reason**: Successfully verified with mutation testing & SonarQube.
 - **Review / Test Command**:
@@ -30,7 +30,7 @@
 
 ### `ms` (2.1.2 → 2.1.3)
 - **Decision**: `draft_pr_ready`
-- **Mutation Score**: 1% (5/5 killed)
+- **Mutation Score**: 100% (5/5 killed)
 - **Sonar Status**: `UNCONFIGURED`
 - **Reason**: Successfully verified with mutation testing & SonarQube.
 - **Review / Test Command**:
@@ -40,7 +40,7 @@
 
 ### `bytes` (3.0.0 → 3.1.2)
 - **Decision**: `draft_pr_ready`
-- **Mutation Score**: 1% (9/9 killed)
+- **Mutation Score**: 100% (9/9 killed)
 - **Sonar Status**: `UNCONFIGURED`
 - **Reason**: Successfully verified with mutation testing & SonarQube.
 - **Review / Test Command**:
