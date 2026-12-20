@@ -115,4 +115,4 @@ async function main() {
   console.log(`[NightProof Report] Trust Score: ${summary.trustScore} / 100`);
 }
 
-main();
+void main();

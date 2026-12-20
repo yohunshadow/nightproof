@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { runCommand } from "../util/safe-exec.js";
 import type { HashLedger } from "../ledger/hash-ledger.js";
 import type { PackageCandidate, SonarIssue } from "../types.js";
 import { invokeTirionViaOmega } from "../tirion/tirion-bridge.js";
@@ -63,18 +63,16 @@ export async function runTirionFixerAgent(options: FixerAgentOptions): Promise<{
   }
 
   // 2. Run npm install (skip network install if local/file: or offline if necessary, but run standard npm install)
-  const installRes = spawnSync("npm", ["install", "--no-audit", "--fund=false"], {
+  const installRes = runCommand("npm", ["install", "--no-audit", "--fund=false"], {
     cwd: targetPath,
     encoding: "utf-8",
-    shell: true,
   });
 
   // 3. Run test command
   const [testCmd, ...testArgs] = candidate.testCommand.split(" ");
-  const testRes = spawnSync(testCmd, testArgs, {
+  const testRes = runCommand(testCmd, testArgs, {
     cwd: targetPath,
     encoding: "utf-8",
-    shell: true,
   });
 
   const testPassed = testRes.status === 0;
@@ -135,10 +133,9 @@ Please fix the codebase to resolve these breaking changes so that the test suite
   }
 
   // 5. Re-run test command after Tirion fixes
-  const reTestRes = spawnSync(testCmd, testArgs, {
+  const reTestRes = runCommand(testCmd, testArgs, {
     cwd: targetPath,
     encoding: "utf-8",
-    shell: true,
   });
 
   if (reTestRes.status === 0) {
@@ -176,7 +173,7 @@ Please fix the codebase to resolve these breaking changes so that the test suite
   if (originalPkgJsonContent) {
     try {
       fs.writeFileSync(pkgJsonPath, originalPkgJsonContent, "utf-8");
-      spawnSync("npm", ["install", "--no-audit", "--fund=false"], { cwd: targetPath, shell: true });
+      runCommand("npm", ["install", "--no-audit", "--fund=false"], { cwd: targetPath });
     } catch {
       // ignore rollback errors
     }

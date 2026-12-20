@@ -20,7 +20,7 @@ export class HashLedger {
   }
 
   public static computeEventHash(payloadWithoutHash: Omit<LedgerEvent, "hash">): string {
-    const canonicalString = JSON.stringify(payloadWithoutHash, Object.keys(payloadWithoutHash).sort());
+    const canonicalString = JSON.stringify(payloadWithoutHash, Object.keys(payloadWithoutHash).sort((a, b) => a.localeCompare(b)));
     return crypto.createHash("sha256").update(canonicalString).digest("hex");
   }
 

@@ -147,4 +147,5 @@ export interface ShiftRunOptions {
   durationHours?: number;
   tirionDryRun?: boolean;
   stepDelayMs?: number;
+  patrolIntervalMs?: number;
 }

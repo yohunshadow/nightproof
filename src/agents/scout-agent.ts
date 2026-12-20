@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { runCommand } from "../util/safe-exec.js";
 import type { HashLedger } from "../ledger/hash-ledger.js";
 import type { PackageCandidate, SonarGateReport } from "../types.js";
 import { fetchSonarGateReport } from "../sonar/sonar-client.js";
@@ -25,10 +25,9 @@ export async function runScoutAgent(options: ScoutAgentOptions): Promise<{ candi
   // 1. Run npm outdated --json
   let outdatedMap: Record<string, any> = {};
   try {
-    const res = spawnSync("npm", ["outdated", "--json"], {
+    const res = runCommand("npm", ["outdated", "--json"], {
       cwd: targetPath,
       encoding: "utf-8",
-      shell: true,
     });
     if (res.stdout) {
       const parsed = JSON.parse(res.stdout);
@@ -43,10 +42,9 @@ export async function runScoutAgent(options: ScoutAgentOptions): Promise<{ candi
   // 2. Run npm audit --json
   let auditVulnerabilities: Record<string, any> = {};
   try {
-    const res = spawnSync("npm", ["audit", "--json"], {
+    const res = runCommand("npm", ["audit", "--json"], {
       cwd: targetPath,
       encoding: "utf-8",
-      shell: true,
     });
     if (res.stdout) {
       const parsed = JSON.parse(res.stdout);

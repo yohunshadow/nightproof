@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { runCommand } from "../util/safe-exec.js";
 import type { MutationProof, MutantOutcome } from "../types.js";
 
 export interface MutationRunOptions {
@@ -219,11 +219,10 @@ export async function runMutationProof(options: MutationRunOptions): Promise<Mut
 
       // Run test command
       const [cmd, ...args] = options.testCommand.split(" ");
-      const res = spawnSync(cmd, args, {
+      const res = runCommand(cmd, args, {
         cwd: options.targetPath,
         timeout: 20000,
         encoding: "utf-8",
-        shell: true,
       });
 
       const exitCode = res.status ?? 1;

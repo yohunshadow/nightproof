@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { runCommand } from "../util/safe-exec.js";
 import type { HashLedger } from "../ledger/hash-ledger.js";
 import type { PackageCandidate, MutationProof, SonarGateReport } from "../types.js";
 import { fetchSonarGateReport } from "../sonar/sonar-client.js";
@@ -33,10 +33,9 @@ export async function runGatekeeperAgent(options: GatekeeperAgentOptions): Promi
 
   // 1. Re-verify test command passes
   const [testCmd, ...testArgs] = candidate.testCommand.split(" ");
-  const testRes = spawnSync(testCmd, testArgs, {
+  const testRes = runCommand(testCmd, testArgs, {
     cwd: targetPath,
     encoding: "utf-8",
-    shell: true,
   });
   const testsPassed = testRes.status === 0;
 
@@ -100,17 +99,17 @@ export async function runGatekeeperAgent(options: GatekeeperAgentOptions): Promi
   let originalBranch = "main";
 
   try {
-    const branchRes = spawnSync("git", ["branch", "--show-current"], { cwd: targetPath, encoding: "utf-8", shell: true });
+    const branchRes = runCommand("git", ["branch", "--show-current"], { cwd: targetPath, encoding: "utf-8" });
     if (branchRes.stdout?.trim()) {
       originalBranch = branchRes.stdout.trim();
     }
 
-    spawnSync("git", ["checkout", "-b", branchName], { cwd: targetPath, shell: true });
-    spawnSync("git", ["add", "package.json", "package-lock.json", ...candidate.sourceFiles], { cwd: targetPath, shell: true });
-    spawnSync("git", ["commit", "-m", `chore(deps): upgrade ${candidate.name} to ${candidate.wantedVersion || candidate.latestVersion}\n\nNightProof automated upgrade with mutation score ${mutationAfter.score} and SonarQube status ${sonarGate.status}`], { cwd: targetPath, shell: true });
+    runCommand("git", ["checkout", "-b", branchName], { cwd: targetPath });
+    runCommand("git", ["add", "package.json", "package-lock.json", ...candidate.sourceFiles], { cwd: targetPath });
+    runCommand("git", ["commit", "-m", `chore(deps): upgrade ${candidate.name} to ${candidate.wantedVersion || candidate.latestVersion}\n\nNightProof automated upgrade with mutation score ${mutationAfter.score} and SonarQube status ${sonarGate.status}`], { cwd: targetPath });
     
     // Switch back to original branch so subsequent packages start clean
-    spawnSync("git", ["checkout", originalBranch], { cwd: targetPath, shell: true });
+    runCommand("git", ["checkout", originalBranch], { cwd: targetPath });
   } catch {
     // If git commands fail (not a git repo), non-fatal
   }
@@ -161,8 +160,8 @@ export async function runGatekeeperAgent(options: GatekeeperAgentOptions): Promi
 
 function rollbackChanges(targetPath: string, ledger: HashLedger, packageName: string) {
   try {
-    spawnSync("git", ["checkout", "."], { cwd: targetPath, shell: true });
-    spawnSync("git", ["clean", "-fd"], { cwd: targetPath, shell: true });
+    runCommand("git", ["checkout", "."], { cwd: targetPath });
+    runCommand("git", ["clean", "-fd"], { cwd: targetPath });
     ledger.append({
       agent: "GatekeeperAgent",
       kind: "upgrade.rolled_back",

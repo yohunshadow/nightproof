@@ -359,11 +359,11 @@ export async function runNightShiftWorkflow(
   // Optional overnight patrol loop for 6+ hour unattended runs
   if (options.durationHours && options.durationHours > 0) {
     const endAtMs = new Date(state.startedAt).getTime() + options.durationHours * 3_600_000;
-    const pollIntervalMs = Math.min(300_000, Math.max(5_000, options.stepDelayMs ?? 120_000));
+    const patrolIntervalMs = options.patrolIntervalMs ?? 18 * 60_000;
     let patrolCycle = 1;
     while (Date.now() < endAtMs) {
       const remainingMs = endAtMs - Date.now();
-      await new Promise((resolve) => setTimeout(resolve, Math.min(pollIntervalMs, remainingMs)));
+      await new Promise((resolve) => setTimeout(resolve, Math.min(patrolIntervalMs, remainingMs)));
       if (Date.now() >= endAtMs) {
         break;
       }
@@ -375,12 +375,27 @@ export async function runNightShiftWorkflow(
       });
       state.sonarBaseline = patrol.sonarBaseline;
       state.updatedAt = new Date().toISOString();
+
+      const events = ledger.readEvents();
+      const integrity = HashLedger.verifyChain(events);
+      const openIssues = patrol.sonarBaseline.openIssues ?? 0;
+      const isoTimestamp = new Date().toISOString();
+      const integrityMsg = integrity.valid
+        ? `ledger integrity: OK (${integrity.checkedCount} events verified)`
+        : `ledger integrity: BROKEN at seq ${integrity.brokenAtSeq} (${integrity.reason})`;
+
       ledger.append({
         agent: "Orchestrator",
         kind: "agent.completed",
         stepId: `patrol:${patrolCycle}`,
-        message: `Overnight patrol cycle #${patrolCycle} complete — ${patrol.candidates.length} candidates monitored, SonarQube gate: ${patrol.sonarBaseline.status}`,
-        data: { patrolCycle, sonarStatus: patrol.sonarBaseline.status },
+        message: `Overnight patrol cycle #${patrolCycle} at ${isoTimestamp} — ${patrol.candidates.length} candidates monitored, SonarQube gate: ${patrol.sonarBaseline.status} (open issues: ${openIssues}), ${integrityMsg}`,
+        data: {
+          patrolCycle,
+          timestamp: isoTimestamp,
+          sonarStatus: patrol.sonarBaseline.status,
+          sonarOpenIssues: openIssues,
+          ledgerIntegrity: integrity,
+        },
       });
       ledger.saveStateAtomic(state);
       patrolCycle += 1;

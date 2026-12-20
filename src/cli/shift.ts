@@ -12,6 +12,7 @@ function parseArgs(args: string[]) {
     minMutation?: number;
     durationHours?: number;
     stepDelayMs?: number;
+    patrolIntervalMs?: number;
     tirionDryRun?: boolean;
   } = {};
 
@@ -34,13 +35,16 @@ function parseArgs(args: string[]) {
       options.sonarProject = next;
       i++;
     } else if (arg === "--min-mutation" && next) {
-      options.minMutation = parseFloat(next);
+      options.minMutation = Number.parseFloat(next);
       i++;
     } else if (arg === "--duration-hours" && next) {
-      options.durationHours = parseFloat(next);
+      options.durationHours = Number.parseFloat(next);
       i++;
     } else if (arg === "--step-delay-ms" && next) {
-      options.stepDelayMs = parseInt(next, 10);
+      options.stepDelayMs = Number.parseInt(next, 10);
+      i++;
+    } else if (arg === "--patrol-interval-ms" && next) {
+      options.patrolIntervalMs = Number.parseInt(next, 10);
       i++;
     } else if (arg === "--dry-run") {
       options.tirionDryRun = true;
@@ -74,6 +78,7 @@ async function main() {
       minMutationScore,
       durationHours: parsed.durationHours,
       stepDelayMs: parsed.stepDelayMs,
+      patrolIntervalMs: parsed.patrolIntervalMs,
       tirionDryRun: parsed.tirionDryRun,
     });
 
@@ -90,4 +95,4 @@ async function main() {
   }
 }
 
-main();
+void main();
