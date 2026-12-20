@@ -234,7 +234,8 @@ export function compileHandover(runDir: string, shiftId: string): HandoverSummar
       if (w.status === "refused") decision = "honestly_refused";
       else if (w.status === "rolled_back") decision = "rolled_back";
 
-      const mutationScore = w.mutationAfter?.score ?? w.mutationBefore?.score ?? 0;
+      const rawMutationScore = w.mutationAfter?.score ?? w.mutationBefore?.score ?? 0;
+      const mutationScore = rawMutationScore <= 1 ? Math.round(rawMutationScore * 100) : Math.round(rawMutationScore);
       const killed = w.mutationAfter?.killed ?? w.mutationBefore?.killed ?? 0;
       const totalMutants = w.mutationAfter?.totalMutants ?? w.mutationBefore?.totalMutants ?? 0;
       const sStatus = w.sonarGate?.status ?? sonarStatus;
