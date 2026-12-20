@@ -34,9 +34,9 @@ export function parseTirionResultJson(rawOutput: string, exitCode: number): Tiri
       try {
         const parsed = JSON.parse(trimmed) as any;
         sessionId = parsed.session_id || parsed.sessionId || sessionId;
-        model = parsed.model || model;
+        model = parsed.effective_model || parsed.configured_model || parsed.model || model;
         finalText = parsed.final_text || parsed.finalText || parsed.text || finalText;
-        if (parsed.ok !== undefined) ok = Boolean(parsed.ok);
+        if (parsed.ok !== undefined) ok = Boolean(parsed.ok); else if (parsed.outcome?.status) ok = parsed.outcome.status === "completed";
         if (parsed.error) error = String(parsed.error);
       } catch {
         // ignore JSON parse errors

@@ -125,6 +125,35 @@ export async function runScoutAgent(options: ScoutAgentOptions): Promise<{ candi
     }
   }
 
+  
+  // Load optional local nightproof.candidates.json manifest
+  const manifestPath = path.join(targetPath, "nightproof.candidates.json");
+  if (fs.existsSync(manifestPath)) {
+    try {
+      const rawManifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
+      const manifestItems: PackageCandidate[] = Array.isArray(rawManifest)
+        ? rawManifest
+        : Array.isArray(rawManifest?.candidates)
+          ? rawManifest.candidates
+          : [];
+      for (const item of manifestItems) {
+        if (item?.name) {
+          candidateMap.set(item.name, {
+            name: item.name,
+            currentVersion: item.currentVersion || packageJsonDeps[item.name] || "1.0.0",
+            wantedVersion: item.wantedVersion || item.latestVersion || item.currentVersion || "1.0.0",
+            latestVersion: item.latestVersion || item.wantedVersion || item.currentVersion || "1.0.0",
+            severity: item.severity || "none",
+            sourceFiles: Array.isArray(item.sourceFiles) ? item.sourceFiles : [],
+            testCommand: item.testCommand || "npm test",
+          });
+        }
+      }
+    } catch {
+      // ignore malformed manifest
+    }
+  }
+
   // 3. Scan targetPath/src/ files to map source files importing each candidate
   const srcDir = path.join(targetPath, "src");
   let allSrcFiles: string[] = [];
@@ -144,6 +173,7 @@ export async function runScoutAgent(options: ScoutAgentOptions): Promise<{ candi
   collectFiles(srcDir);
 
   for (const candidate of candidateMap.values()) {
+    if (candidate.sourceFiles.length > 0) continue;
     const importingFiles: string[] = [];
     for (const relFile of allSrcFiles) {
       try {
