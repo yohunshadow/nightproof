@@ -1,5 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const DEFAULT_WORKER_SCRIPT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../scripts/tirion-worker.sh");
 import { CommandSubagentRunner, createShellSubagentProfile, LocalSandbox } from "@future-agi/omega-core";
 
 export interface TirionInvokeOptions {
@@ -66,10 +69,10 @@ export async function invokeTirionViaOmega(options: TirionInvokeOptions): Promis
   }
 
   const workdir = path.resolve(options.workdir);
-  const workerScript = options.workerScriptPath || path.join(workdir, "scripts", "tirion-worker.sh");
+  const workerScript = options.workerScriptPath || DEFAULT_WORKER_SCRIPT;
   const timeoutMs = (options.timeoutSec ?? 120) * 1000;
 
-  const sandbox = new LocalSandbox(workdir);
+  const sandbox = new LocalSandbox({ mode: "local", root: workdir, inheritEnv: false, secretEnv: ["GEMINI_API_KEY"] });
   const runner = new CommandSubagentRunner();
 
   const profile = createShellSubagentProfile({
