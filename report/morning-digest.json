@@ -1,18 +1,18 @@
 {
-  "shiftId": "shift-live-001",
+  "shiftId": "shift-overnight-001",
   "targetPath": "/workspace/nightproof-target",
-  "startedAt": "2026-12-20T16:32:52.088Z",
-  "updatedAt": "2026-12-20T16:34:22.358Z",
-  "durationSec": 90,
+  "startedAt": "2026-12-20T17:17:33.447Z",
+  "updatedAt": "2026-12-20T23:37:44.680Z",
+  "durationSec": 22811,
   "status": "completed",
   "chainIntegrity": {
     "valid": true,
-    "checkedCount": 41
+    "checkedCount": 43
   },
-  "trustScore": 85,
+  "trustScore": 100,
   "trustBreakdown": {
     "mutationProofPts": 45,
-    "sonarGatePts": 20,
+    "sonarGatePts": 35,
     "ledgerIntegrityPts": 20
   },
   "counts": {
@@ -21,26 +21,26 @@
     "fixedByTirion": 1,
     "refused": 0,
     "rolledBack": 0,
-    "crashesRecovered": 1,
+    "crashesRecovered": 0,
     "tirionSessions": 2,
-    "totalEvents": 41
+    "totalEvents": 43
   },
-  "sonarStatus": "UNCONFIGURED",
+  "sonarStatus": "OK",
   "openSonarIssues": 0,
   "timeline": [
     {
       "seq": 1,
-      "timestamp": "2026-12-20T16:32:52.088Z",
+      "timestamp": "2026-12-20T17:17:33.448Z",
       "agent": "Orchestrator",
       "kind": "shift.started",
-      "message": "Started NightProof shift shift-live-001 on /workspace/nightproof-target",
+      "message": "Started NightProof shift shift-overnight-001 on /workspace/nightproof-target",
       "isCrash": false,
       "isResume": false,
       "isFailure": false
     },
     {
       "seq": 2,
-      "timestamp": "2026-12-20T16:32:52.106Z",
+      "timestamp": "2026-12-20T17:17:33.467Z",
       "agent": "ScoutAgent",
       "kind": "agent.started",
       "message": "Starting scout agent in /workspace/nightproof-target",
@@ -50,17 +50,17 @@
     },
     {
       "seq": 3,
-      "timestamp": "2026-12-20T16:32:52.827Z",
+      "timestamp": "2026-12-20T17:17:34.494Z",
       "agent": "ScoutAgent",
       "kind": "scout.completed",
-      "message": "Scout completed: found 3 candidate packages. Sonar status: UNCONFIGURED",
+      "message": "Scout completed: found 3 candidate packages. Sonar status: OK",
       "isCrash": false,
       "isResume": false,
       "isFailure": false
     },
     {
       "seq": 4,
-      "timestamp": "2026-12-20T16:32:52.827Z",
+      "timestamp": "2026-12-20T17:17:34.495Z",
       "agent": "ScoutAgent",
       "kind": "agent.completed",
       "message": "Scout agent completed successfully.",
@@ -70,7 +70,7 @@
     },
     {
       "seq": 5,
-      "timestamp": "2026-12-20T16:32:54.332Z",
+      "timestamp": "2026-12-20T17:17:34.497Z",
       "agent": "MutationProverAgent",
       "kind": "agent.started",
       "packageName": "marked",
@@ -81,7 +81,7 @@
     },
     {
       "seq": 6,
-      "timestamp": "2026-12-20T16:32:54.664Z",
+      "timestamp": "2026-12-20T17:17:34.833Z",
       "agent": "MutationProverAgent",
       "kind": "mutation.proved",
       "packageName": "marked",
@@ -92,7 +92,7 @@
     },
     {
       "seq": 7,
-      "timestamp": "2026-12-20T16:32:54.664Z",
+      "timestamp": "2026-12-20T17:17:34.833Z",
       "agent": "MutationProverAgent",
       "kind": "agent.completed",
       "packageName": "marked",
@@ -103,27 +103,7 @@
     },
     {
       "seq": 8,
-      "timestamp": "2026-12-20T16:32:58.235Z",
-      "agent": "Orchestrator",
-      "kind": "shift.crash_detected",
-      "message": "Detected unclean exit of previous worker PID 469779 after step \"pkg:marked:mutation_before\". Recovering from durable checkpoint.",
-      "isCrash": true,
-      "isResume": false,
-      "isFailure": false
-    },
-    {
-      "seq": 9,
-      "timestamp": "2026-12-20T16:32:58.235Z",
-      "agent": "Orchestrator",
-      "kind": "shift.resumed",
-      "message": "Resumed shift shift-live-001 (resume #1, 2 steps already journaled)",
-      "isCrash": false,
-      "isResume": true,
-      "isFailure": false
-    },
-    {
-      "seq": 10,
-      "timestamp": "2026-12-20T16:32:58.254Z",
+      "timestamp": "2026-12-20T17:17:34.834Z",
       "agent": "TirionFixerAgent",
       "kind": "agent.started",
       "packageName": "marked",
@@ -133,8 +113,8 @@
       "isFailure": false
     },
     {
-      "seq": 11,
-      "timestamp": "2026-12-20T16:32:58.649Z",
+      "seq": 9,
+      "timestamp": "2026-12-20T17:17:35.268Z",
       "agent": "TirionFixerAgent",
       "kind": "tirion.invoked",
       "packageName": "marked",
@@ -144,8 +124,8 @@
       "isFailure": false
     },
     {
-      "seq": 12,
-      "timestamp": "2026-12-20T16:33:12.884Z",
+      "seq": 10,
+      "timestamp": "2026-12-20T17:17:49.184Z",
       "agent": "TirionFixerAgent",
       "kind": "tirion.succeeded",
       "packageName": "marked",
@@ -155,8 +135,8 @@
       "isFailure": false
     },
     {
-      "seq": 13,
-      "timestamp": "2026-12-20T16:33:12.884Z",
+      "seq": 11,
+      "timestamp": "2026-12-20T17:17:49.184Z",
       "agent": "TirionFixerAgent",
       "kind": "upgrade.fixed",
       "packageName": "marked",
@@ -166,8 +146,8 @@
       "isFailure": false
     },
     {
-      "seq": 14,
-      "timestamp": "2026-12-20T16:33:12.885Z",
+      "seq": 12,
+      "timestamp": "2026-12-20T17:17:49.184Z",
       "agent": "TirionFixerAgent",
       "kind": "agent.completed",
       "packageName": "marked",
@@ -177,8 +157,8 @@
       "isFailure": false
     },
     {
-      "seq": 15,
-      "timestamp": "2026-12-20T16:33:12.885Z",
+      "seq": 13,
+      "timestamp": "2026-12-20T17:17:49.185Z",
       "agent": "GatekeeperAgent",
       "kind": "agent.started",
       "packageName": "marked",
@@ -188,8 +168,8 @@
       "isFailure": false
     },
     {
-      "seq": 16,
-      "timestamp": "2026-12-20T16:33:12.997Z",
+      "seq": 14,
+      "timestamp": "2026-12-20T17:17:49.618Z",
       "agent": "GatekeeperAgent",
       "kind": "gate.passed",
       "packageName": "marked",
@@ -199,19 +179,19 @@
       "isFailure": false
     },
     {
-      "seq": 17,
-      "timestamp": "2026-12-20T16:33:13.020Z",
+      "seq": 15,
+      "timestamp": "2026-12-20T17:17:49.638Z",
       "agent": "GatekeeperAgent",
       "kind": "pr.prepared",
       "packageName": "marked",
-      "message": "Draft PR payload prepared at /workspace/nightproof/runs/shift-live-001/pr-marked.json",
+      "message": "Draft PR payload prepared at /workspace/nightproof/runs/shift-overnight-001/pr-marked.json",
       "isCrash": false,
       "isResume": false,
       "isFailure": false
     },
     {
-      "seq": 18,
-      "timestamp": "2026-12-20T16:33:13.020Z",
+      "seq": 16,
+      "timestamp": "2026-12-20T17:17:49.638Z",
       "agent": "GatekeeperAgent",
       "kind": "agent.completed",
       "packageName": "marked",
@@ -221,8 +201,8 @@
       "isFailure": false
     },
     {
-      "seq": 19,
-      "timestamp": "2026-12-20T16:33:13.021Z",
+      "seq": 17,
+      "timestamp": "2026-12-20T17:17:49.638Z",
       "agent": "MutationProverAgent",
       "kind": "agent.started",
       "packageName": "ms",
@@ -232,8 +212,8 @@
       "isFailure": false
     },
     {
-      "seq": 20,
-      "timestamp": "2026-12-20T16:33:13.508Z",
+      "seq": 18,
+      "timestamp": "2026-12-20T17:17:50.141Z",
       "agent": "MutationProverAgent",
       "kind": "mutation.proved",
       "packageName": "ms",
@@ -243,8 +223,8 @@
       "isFailure": false
     },
     {
-      "seq": 21,
-      "timestamp": "2026-12-20T16:33:13.509Z",
+      "seq": 19,
+      "timestamp": "2026-12-20T17:17:50.141Z",
       "agent": "MutationProverAgent",
       "kind": "agent.completed",
       "packageName": "ms",
@@ -254,8 +234,8 @@
       "isFailure": false
     },
     {
-      "seq": 22,
-      "timestamp": "2026-12-20T16:33:13.509Z",
+      "seq": 20,
+      "timestamp": "2026-12-20T17:17:50.141Z",
       "agent": "TirionFixerAgent",
       "kind": "agent.started",
       "packageName": "ms",
@@ -265,8 +245,8 @@
       "isFailure": false
     },
     {
-      "seq": 23,
-      "timestamp": "2026-12-20T16:33:13.899Z",
+      "seq": 21,
+      "timestamp": "2026-12-20T17:17:50.590Z",
       "agent": "TirionFixerAgent",
       "kind": "upgrade.applied",
       "packageName": "ms",
@@ -276,8 +256,8 @@
       "isFailure": false
     },
     {
-      "seq": 24,
-      "timestamp": "2026-12-20T16:33:13.900Z",
+      "seq": 22,
+      "timestamp": "2026-12-20T17:17:50.590Z",
       "agent": "TirionFixerAgent",
       "kind": "agent.completed",
       "packageName": "ms",
@@ -287,8 +267,8 @@
       "isFailure": false
     },
     {
-      "seq": 25,
-      "timestamp": "2026-12-20T16:33:13.900Z",
+      "seq": 23,
+      "timestamp": "2026-12-20T17:17:50.590Z",
       "agent": "GatekeeperAgent",
       "kind": "agent.started",
       "packageName": "ms",
@@ -298,8 +278,8 @@
       "isFailure": false
     },
     {
-      "seq": 26,
-      "timestamp": "2026-12-20T16:33:13.994Z",
+      "seq": 24,
+      "timestamp": "2026-12-20T17:17:50.804Z",
       "agent": "GatekeeperAgent",
       "kind": "gate.passed",
       "packageName": "ms",
@@ -309,19 +289,19 @@
       "isFailure": false
     },
     {
-      "seq": 27,
-      "timestamp": "2026-12-20T16:33:14.024Z",
+      "seq": 25,
+      "timestamp": "2026-12-20T17:17:50.826Z",
       "agent": "GatekeeperAgent",
       "kind": "pr.prepared",
       "packageName": "ms",
-      "message": "Draft PR payload prepared at /workspace/nightproof/runs/shift-live-001/pr-ms.json",
+      "message": "Draft PR payload prepared at /workspace/nightproof/runs/shift-overnight-001/pr-ms.json",
       "isCrash": false,
       "isResume": false,
       "isFailure": false
     },
     {
-      "seq": 28,
-      "timestamp": "2026-12-20T16:33:14.024Z",
+      "seq": 26,
+      "timestamp": "2026-12-20T17:17:50.826Z",
       "agent": "GatekeeperAgent",
       "kind": "agent.completed",
       "packageName": "ms",
@@ -331,8 +311,8 @@
       "isFailure": false
     },
     {
-      "seq": 29,
-      "timestamp": "2026-12-20T16:33:14.024Z",
+      "seq": 27,
+      "timestamp": "2026-12-20T17:17:50.827Z",
       "agent": "MutationProverAgent",
       "kind": "agent.started",
       "packageName": "bytes",
@@ -342,8 +322,8 @@
       "isFailure": false
     },
     {
-      "seq": 30,
-      "timestamp": "2026-12-20T16:33:14.846Z",
+      "seq": 28,
+      "timestamp": "2026-12-20T17:17:51.691Z",
       "agent": "MutationProverAgent",
       "kind": "mutation.weak",
       "packageName": "bytes",
@@ -353,8 +333,8 @@
       "isFailure": false
     },
     {
-      "seq": 31,
-      "timestamp": "2026-12-20T16:33:14.847Z",
+      "seq": 29,
+      "timestamp": "2026-12-20T17:17:51.691Z",
       "agent": "MutationProverAgent",
       "kind": "tirion.invoked",
       "packageName": "bytes",
@@ -364,8 +344,8 @@
       "isFailure": false
     },
     {
-      "seq": 32,
-      "timestamp": "2026-12-20T16:34:21.803Z",
+      "seq": 30,
+      "timestamp": "2026-12-20T17:18:01.303Z",
       "agent": "MutationProverAgent",
       "kind": "mutation.proved",
       "packageName": "bytes",
@@ -375,8 +355,8 @@
       "isFailure": false
     },
     {
-      "seq": 33,
-      "timestamp": "2026-12-20T16:34:21.804Z",
+      "seq": 31,
+      "timestamp": "2026-12-20T17:18:01.303Z",
       "agent": "MutationProverAgent",
       "kind": "agent.completed",
       "packageName": "bytes",
@@ -386,8 +366,8 @@
       "isFailure": false
     },
     {
-      "seq": 34,
-      "timestamp": "2026-12-20T16:34:21.804Z",
+      "seq": 32,
+      "timestamp": "2026-12-20T17:18:01.304Z",
       "agent": "TirionFixerAgent",
       "kind": "agent.started",
       "packageName": "bytes",
@@ -397,8 +377,8 @@
       "isFailure": false
     },
     {
-      "seq": 35,
-      "timestamp": "2026-12-20T16:34:22.241Z",
+      "seq": 33,
+      "timestamp": "2026-12-20T17:18:01.748Z",
       "agent": "TirionFixerAgent",
       "kind": "upgrade.applied",
       "packageName": "bytes",
@@ -408,8 +388,8 @@
       "isFailure": false
     },
     {
-      "seq": 36,
-      "timestamp": "2026-12-20T16:34:22.241Z",
+      "seq": 34,
+      "timestamp": "2026-12-20T17:18:01.748Z",
       "agent": "TirionFixerAgent",
       "kind": "agent.completed",
       "packageName": "bytes",
@@ -419,8 +399,8 @@
       "isFailure": false
     },
     {
-      "seq": 37,
-      "timestamp": "2026-12-20T16:34:22.241Z",
+      "seq": 35,
+      "timestamp": "2026-12-20T17:18:01.749Z",
       "agent": "GatekeeperAgent",
       "kind": "agent.started",
       "packageName": "bytes",
@@ -430,8 +410,8 @@
       "isFailure": false
     },
     {
-      "seq": 38,
-      "timestamp": "2026-12-20T16:34:22.332Z",
+      "seq": 36,
+      "timestamp": "2026-12-20T17:18:02.202Z",
       "agent": "GatekeeperAgent",
       "kind": "gate.passed",
       "packageName": "bytes",
@@ -441,19 +421,19 @@
       "isFailure": false
     },
     {
-      "seq": 39,
-      "timestamp": "2026-12-20T16:34:22.353Z",
+      "seq": 37,
+      "timestamp": "2026-12-20T17:18:02.224Z",
       "agent": "GatekeeperAgent",
       "kind": "pr.prepared",
       "packageName": "bytes",
-      "message": "Draft PR payload prepared at /workspace/nightproof/runs/shift-live-001/pr-bytes.json",
+      "message": "Draft PR payload prepared at /workspace/nightproof/runs/shift-overnight-001/pr-bytes.json",
       "isCrash": false,
       "isResume": false,
       "isFailure": false
     },
     {
-      "seq": 40,
-      "timestamp": "2026-12-20T16:34:22.353Z",
+      "seq": 38,
+      "timestamp": "2026-12-20T17:18:02.224Z",
       "agent": "GatekeeperAgent",
       "kind": "agent.completed",
       "packageName": "bytes",
@@ -463,11 +443,51 @@
       "isFailure": false
     },
     {
+      "seq": 39,
+      "timestamp": "2026-12-20T18:51:33.194Z",
+      "agent": "ScoutAgent",
+      "kind": "agent.started",
+      "message": "Starting scout agent in /workspace/nightproof-target",
+      "isCrash": false,
+      "isResume": false,
+      "isFailure": false
+    },
+    {
+      "seq": 40,
+      "timestamp": "2026-12-20T18:51:34.439Z",
+      "agent": "ScoutAgent",
+      "kind": "scout.completed",
+      "message": "Scout completed: found 3 candidate packages. Sonar status: OK",
+      "isCrash": false,
+      "isResume": false,
+      "isFailure": false
+    },
+    {
       "seq": 41,
-      "timestamp": "2026-12-20T16:34:22.359Z",
+      "timestamp": "2026-12-20T18:51:34.439Z",
+      "agent": "ScoutAgent",
+      "kind": "agent.completed",
+      "message": "Scout agent completed successfully.",
+      "isCrash": false,
+      "isResume": false,
+      "isFailure": false
+    },
+    {
+      "seq": 42,
+      "timestamp": "2026-12-20T18:51:34.441Z",
+      "agent": "Orchestrator",
+      "kind": "agent.completed",
+      "message": "Overnight patrol cycle #1 at 2026-12-20T18:51:34.441Z — 3 candidates monitored, SonarQube gate: OK (open issues: 0), ledger integrity: OK (41 events verified)",
+      "isCrash": false,
+      "isResume": false,
+      "isFailure": false
+    },
+    {
+      "seq": 43,
+      "timestamp": "2026-12-20T23:37:44.685Z",
       "agent": "Orchestrator",
       "kind": "shift.completed",
-      "message": "Shift shift-live-001 completed: 3 upgraded, 0 honestly refused, 0 rolled back/failed, 1 crashes recovered.",
+      "message": "Shift shift-overnight-001 completed: 3 upgraded, 0 honestly refused, 0 rolled back/failed, 0 crashes recovered.",
       "isCrash": false,
       "isResume": false,
       "isFailure": false
@@ -482,7 +502,7 @@
       "mutationScore": 100,
       "killed": 3,
       "totalMutants": 3,
-      "sonarStatus": "UNCONFIGURED",
+      "sonarStatus": "OK",
       "branchName": "nightproof/upgrade-marked",
       "reason": "Successfully verified with mutation testing & SonarQube.",
       "reviewCommand": "git checkout nightproof/upgrade-marked && npm test"
@@ -495,7 +515,7 @@
       "mutationScore": 100,
       "killed": 5,
       "totalMutants": 5,
-      "sonarStatus": "UNCONFIGURED",
+      "sonarStatus": "OK",
       "branchName": "nightproof/upgrade-ms",
       "reason": "Successfully verified with mutation testing & SonarQube.",
       "reviewCommand": "git checkout nightproof/upgrade-ms && npm test"
@@ -508,27 +528,12 @@
       "mutationScore": 100,
       "killed": 9,
       "totalMutants": 9,
-      "sonarStatus": "UNCONFIGURED",
+      "sonarStatus": "OK",
       "branchName": "nightproof/upgrade-bytes",
       "reason": "Successfully verified with mutation testing & SonarQube.",
       "reviewCommand": "git checkout nightproof/upgrade-bytes && npm test"
     }
   ],
-  "whatWentWrong": [
-    {
-      "seq": 8,
-      "timestamp": "2026-12-20T16:32:58.235Z",
-      "category": "crash",
-      "title": "Process Crash Detected",
-      "detail": "Detected unclean exit of previous worker PID 469779 after step \"pkg:marked:mutation_before\". Recovering from durable checkpoint."
-    }
-  ],
-  "crashEvents": [
-    {
-      "detectedAt": "2026-12-20T16:32:58.235Z",
-      "previousPid": 469779,
-      "resumedAt": "2026-12-20T16:32:58.235Z",
-      "lastCompletedStep": "pkg:marked:mutation_before"
-    }
-  ]
+  "whatWentWrong": [],
+  "crashEvents": []
 }

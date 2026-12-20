@@ -1,27 +1,27 @@
-# 🌅 The Handover Morning Report — Shift `shift-live-001`
+# 🌅 The Handover Morning Report — Shift `shift-overnight-001`
 
-> **Target Repository**: `/workspace/nightproof-target` | **Duration**: 1m 30s | **Status**: `COMPLETED`
+> **Target Repository**: `/workspace/nightproof-target` | **Duration**: 380m 11s | **Status**: `COMPLETED`
 
 ## 🛡️ Trust Meter & Scoreboard
 
 | Metric | Value | Breakdown / Notes |
 |---|---|---|
-| **Trust Score** | **85 / 100** | Mutation (45/45) + Sonar (20/35) + Ledger (20/20) |
-| **Chain Integrity** | `VALID (SHA-256)` | Checked 41 ledger events |
+| **Trust Score** | **100 / 100** | Mutation (45/45) + Sonar (35/35) + Ledger (20/20) |
+| **Chain Integrity** | `VALID (SHA-256)` | Checked 43 ledger events |
 | **Total Candidates** | 3 | Packages evaluated during shift |
 | **Upgraded (PR Ready)** | 3 | Successfully tested & upgraded |
 | **Fixed by Tirion** | 1 | AI fixer successfully healed build/tests |
 | **Honestly Refused** | 0 | Refused unsafe or low-mutation upgrades |
 | **Rolled Back** | 0 | Rolled back after test failure |
-| **Crashes Recovered** | 1 | SIGKILL / crash recoveries with zero duplicate steps |
-| **SonarQube Status** | `UNCONFIGURED` | 0 open issues detected |
+| **Crashes Recovered** | 0 | SIGKILL / crash recoveries with zero duplicate steps |
+| **SonarQube Status** | `OK` | 0 open issues detected |
 
 ## 🎯 "Needs You" PR & Refusal Queue
 
 ### `marked` (3.0.8 → 15.0.7)
 - **Decision**: `draft_pr_ready`
 - **Mutation Score**: 100% (3/3 killed)
-- **Sonar Status**: `UNCONFIGURED`
+- **Sonar Status**: `OK`
 - **Reason**: Successfully verified with mutation testing & SonarQube.
 - **Review / Test Command**:
   ```bash
@@ -31,7 +31,7 @@
 ### `ms` (2.1.2 → 2.1.3)
 - **Decision**: `draft_pr_ready`
 - **Mutation Score**: 100% (5/5 killed)
-- **Sonar Status**: `UNCONFIGURED`
+- **Sonar Status**: `OK`
 - **Reason**: Successfully verified with mutation testing & SonarQube.
 - **Review / Test Command**:
   ```bash
@@ -41,7 +41,7 @@
 ### `bytes` (3.0.0 → 3.1.2)
 - **Decision**: `draft_pr_ready`
 - **Mutation Score**: 100% (9/9 killed)
-- **Sonar Status**: `UNCONFIGURED`
+- **Sonar Status**: `OK`
 - **Reason**: Successfully verified with mutation testing & SonarQube.
 - **Review / Test Command**:
   ```bash
@@ -50,31 +50,31 @@
 
 ## ⚠️ What Went Wrong
 
-- **[CRASH]** _Seq 8_ at 2026-12-20T16:32:58.235Z: **Process Crash Detected** — Detected unclean exit of previous worker PID 469779 after step "pkg:marked:mutation_before". Recovering from durable checkpoint.
+✨ **Zero incidents or errors recorded during this shift!** Clean run.
 
-## 📜 Shift Timeline (41 Events)
+## 📜 Shift Timeline (43 Events)
 
 ```text
-[16:33:13] [TirionFixerAgent] [agent.started] Running fixer agent for upgrade of ms from 2.1.2 to 2.1.3
-[16:33:13] [TirionFixerAgent] [upgrade.applied] Successfully upgraded ms to 2.1.3 and tests passed immediately.
-[16:33:13] [TirionFixerAgent] [agent.completed] Fixer agent completed successfully for ms.
-[16:33:13] [GatekeeperAgent] [agent.started] Running gatekeeper agent validation for ms
-[16:33:13] [GatekeeperAgent] [gate.passed] All quality gates passed successfully for ms upgrade.
-[16:33:14] [GatekeeperAgent] [pr.prepared] Draft PR payload prepared at /workspace/nightproof/runs/shift-live-001/pr-ms.json
-[16:33:14] [GatekeeperAgent] [agent.completed] Gatekeeper agent completed successfully for ms.
-[16:33:14] [MutationProverAgent] [agent.started] Running mutation prover for bytes (threshold: 0.7)
-[16:33:14] [MutationProverAgent] [mutation.weak] Mutation score 0 below threshold 0.7 for bytes. Survived mutants: 9
-[16:33:14] [MutationProverAgent] [tirion.invoked] Invoking Tirion to write stronger unit tests for bytes (survived mutants: 9)
-[16:34:21] [MutationProverAgent] [mutation.proved] Mutation proof passed after Tirion test enhancement for bytes: score 1
-[16:34:21] [MutationProverAgent] [agent.completed] Mutation prover completed successfully for bytes.
-[16:34:21] [TirionFixerAgent] [agent.started] Running fixer agent for upgrade of bytes from 3.0.0 to 3.1.2
-[16:34:22] [TirionFixerAgent] [upgrade.applied] Successfully upgraded bytes to 3.1.2 and tests passed immediately.
-[16:34:22] [TirionFixerAgent] [agent.completed] Fixer agent completed successfully for bytes.
-[16:34:22] [GatekeeperAgent] [agent.started] Running gatekeeper agent validation for bytes
-[16:34:22] [GatekeeperAgent] [gate.passed] All quality gates passed successfully for bytes upgrade.
-[16:34:22] [GatekeeperAgent] [pr.prepared] Draft PR payload prepared at /workspace/nightproof/runs/shift-live-001/pr-bytes.json
-[16:34:22] [GatekeeperAgent] [agent.completed] Gatekeeper agent completed successfully for bytes.
-[16:34:22] [Orchestrator] [shift.completed] Shift shift-live-001 completed: 3 upgraded, 0 honestly refused, 0 rolled back/failed, 1 crashes recovered.
+[17:17:50] [GatekeeperAgent] [gate.passed] All quality gates passed successfully for ms upgrade.
+[17:17:50] [GatekeeperAgent] [pr.prepared] Draft PR payload prepared at /workspace/nightproof/runs/shift-overnight-001/pr-ms.json
+[17:17:50] [GatekeeperAgent] [agent.completed] Gatekeeper agent completed successfully for ms.
+[17:17:50] [MutationProverAgent] [agent.started] Running mutation prover for bytes (threshold: 0.7)
+[17:17:51] [MutationProverAgent] [mutation.weak] Mutation score 0 below threshold 0.7 for bytes. Survived mutants: 9
+[17:17:51] [MutationProverAgent] [tirion.invoked] Invoking Tirion to write stronger unit tests for bytes (survived mutants: 9)
+[17:18:01] [MutationProverAgent] [mutation.proved] Mutation proof passed after Tirion test enhancement for bytes: score 1
+[17:18:01] [MutationProverAgent] [agent.completed] Mutation prover completed successfully for bytes.
+[17:18:01] [TirionFixerAgent] [agent.started] Running fixer agent for upgrade of bytes from 3.0.0 to 3.1.2
+[17:18:01] [TirionFixerAgent] [upgrade.applied] Successfully upgraded bytes to 3.1.2 and tests passed immediately.
+[17:18:01] [TirionFixerAgent] [agent.completed] Fixer agent completed successfully for bytes.
+[17:18:01] [GatekeeperAgent] [agent.started] Running gatekeeper agent validation for bytes
+[17:18:02] [GatekeeperAgent] [gate.passed] All quality gates passed successfully for bytes upgrade.
+[17:18:02] [GatekeeperAgent] [pr.prepared] Draft PR payload prepared at /workspace/nightproof/runs/shift-overnight-001/pr-bytes.json
+[17:18:02] [GatekeeperAgent] [agent.completed] Gatekeeper agent completed successfully for bytes.
+[18:51:33] [ScoutAgent] [agent.started] Starting scout agent in /workspace/nightproof-target
+[18:51:34] [ScoutAgent] [scout.completed] Scout completed: found 3 candidate packages. Sonar status: OK
+[18:51:34] [ScoutAgent] [agent.completed] Scout agent completed successfully.
+[18:51:34] [Orchestrator] [agent.completed] Overnight patrol cycle #1 at 2026-12-20T18:51:34.441Z — 3 candidates monitored, SonarQube gate: OK (open issues: 0), ledger integrity: OK (41 events verified)
+[23:37:44] [Orchestrator] [shift.completed] Shift shift-overnight-001 completed: 3 upgraded, 0 honestly refused, 0 rolled back/failed, 0 crashes recovered.
 ```
 
 ---

@@ -1,0 +1,18 @@
+{
+  "title": "chore(deps): upgrade bytes to 3.1.2",
+  "branchName": "nightproof/upgrade-bytes",
+  "baseBranch": "main",
+  "packageName": "bytes",
+  "currentVersion": "3.0.0",
+  "targetVersion": "3.1.2",
+  "mutationScore": 1,
+  "mutationThreshold": 0.7,
+  "testResult": "passed",
+  "sonarGateStatus": "OK",
+  "openIssues": 0,
+  "reviewCommands": [
+    "npm test",
+    "npm run build"
+  ],
+  "generatedAt": "2026-12-20T17:18:02.224Z"
+}

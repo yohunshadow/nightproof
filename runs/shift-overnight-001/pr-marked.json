@@ -1,0 +1,18 @@
+{
+  "title": "chore(deps): upgrade marked to 15.0.7",
+  "branchName": "nightproof/upgrade-marked",
+  "baseBranch": "main",
+  "packageName": "marked",
+  "currentVersion": "3.0.8",
+  "targetVersion": "15.0.7",
+  "mutationScore": 1,
+  "mutationThreshold": 0.7,
+  "testResult": "passed",
+  "sonarGateStatus": "OK",
+  "openIssues": 0,
+  "reviewCommands": [
+    "npm test",
+    "npm run build"
+  ],
+  "generatedAt": "2026-12-20T17:17:49.637Z"
+}

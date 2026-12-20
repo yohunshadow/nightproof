@@ -33,15 +33,15 @@
   <g transform="translate(285, 10)">
     <rect width="265" height="290" class="panel" />
     <text x="16" y="28" class="panel-header">02 / PULL THE PLUG</text>
-    <text x="16" y="55" class="title">SIGKILL / Crash Handled</text>
+    <text x="16" y="55" class="title">0 Crashes Detected</text>
 
     <rect x="16" y="75" width="233" height="60" fill="#222730" rx="4" />
     <text x="28" y="100" class="stat-label">Previous Process:</text>
-    <text x="28" y="122" class="title" fill="#ef4444">PID 469779</text>
+    <text x="28" y="122" class="title" fill="#ef4444">PID --</text>
 
     <rect x="16" y="145" width="233" height="60" fill="#222730" rx="4" />
     <text x="28" y="170" class="stat-label">Last Saved Checkpoint:</text>
-    <text x="28" y="192" class="title" fill="#f59e0b">pkg:marked:mutation_before</text>
+    <text x="28" y="192" class="title" fill="#f59e0b">Startup</text>
 
     <text x="16" y="255" class="caption">State preserved instantly via</text>
     <text x="16" y="270" class="caption">atomic JSON ledger flush.</text>
@@ -55,7 +55,7 @@
 
     <rect x="16" y="75" width="233" height="60" fill="#222730" rx="4" />
     <text x="28" y="100" class="stat-label">Crashes Recovered:</text>
-    <text x="28" y="192" class="stat-val" fill="#38bdf8">1</text>
+    <text x="28" y="192" class="stat-val" fill="#38bdf8">0</text>
 
     <rect x="16" y="145" width="233" height="60" fill="#222730" rx="4" />
     <text x="28" y="170" class="stat-label">Tirion Fixer Interventions:</text>
@@ -73,7 +73,7 @@
 
     <rect x="16" y="75" width="243" height="60" fill="#222730" rx="4" />
     <text x="28" y="100" class="stat-label">Trust Score / 100:</text>
-    <text x="28" y="122" class="stat-val" fill="#f59e0b">85 / 100</text>
+    <text x="28" y="122" class="stat-val" fill="#f59e0b">100 / 100</text>
 
     <rect x="16" y="145" width="243" height="60" fill="#222730" rx="4" />
     <text x="28" y="170" class="stat-label">Upgraded vs Refused:</text>

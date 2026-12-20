@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>THE HANDOVER — NightProof Morning Report (shift-live-001)</title>
+  <title>THE HANDOVER — NightProof Morning Report (shift-overnight-001)</title>
   <style>
     :root {
       --bg: #0b0d10;
@@ -226,9 +226,9 @@
         <div class="title-group">
           <h1>THE HANDOVER — NightProof Morning Report</h1>
           <div class="meta-subtitle">
-            Shift ID: <strong style="color: var(--text);">shift-live-001</strong> • 
+            Shift ID: <strong style="color: var(--text);">shift-overnight-001</strong> • 
             Target: <strong style="color: var(--sky);">/workspace/nightproof-target</strong> • 
-            Duration: <span class="tabular">1m 30s</span>
+            Duration: <span class="tabular">380m 11s</span>
           </div>
         </div>
         <div>
@@ -241,14 +241,14 @@
       <div class="trust-container">
         <div class="trust-header">
           <span style="font-family: ui-monospace, monospace; font-weight: bold; font-size: 13px; color: var(--text-muted);">TRUST METER</span>
-          <span class="tabular" style="font-size: 18px; font-weight: bold; color: #10b981;">85 / 100</span>
+          <span class="tabular" style="font-size: 18px; font-weight: bold; color: #10b981;">100 / 100</span>
         </div>
         <div class="trust-bar-bg">
-          <div class="trust-bar-fill" style="width: 85%; background: #10b981;"></div>
+          <div class="trust-bar-fill" style="width: 100%; background: #10b981;"></div>
         </div>
         <div class="trust-breakdown">
           <div>Mutation Proof: <strong>45 / 45</strong></div>
-          <div>SonarQube Gate: <strong>20 / 35</strong></div>
+          <div>SonarQube Gate: <strong>35 / 35</strong></div>
           <div>Ledger Integrity: <strong>20 / 20</strong></div>
         </div>
       </div>
@@ -273,11 +273,11 @@
         <div class="score-label">Honestly Refused</div>
       </div>
       <div class="score-card">
-        <div class="score-value tabular" style="color: var(--sky);">1</div>
+        <div class="score-value tabular" style="color: var(--sky);">0</div>
         <div class="score-label">Crashes Recovered</div>
       </div>
       <div class="score-card">
-        <div class="score-value tabular" style="color: var(--amber);">UNCONFIGURED</div>
+        <div class="score-value tabular" style="color: var(--amber);">OK</div>
         <div class="score-label">SonarQube Gate</div>
       </div>
     </div>
@@ -285,14 +285,12 @@
     <!-- C) Prominent "What Went Wrong" Panel -->
     <section style="border-left: 4px solid var(--amber);">
       <h2>⚠️ What Went Wrong (Incidents &amp; Refusals)</h2>
-      <div style="background: #13171d; border: 1px solid #242a34; border-left: 4px solid #ef4444; border-radius: 4px; padding: 16px; margin-bottom: 12px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <span style="font-family: monospace; font-size: 12px; color: #ef4444; font-weight: bold; text-transform: uppercase;">[crash] </span>
-              <span style="font-family: monospace; font-size: 11px; color: #9aa3b2; tabular-nums;">Seq 8 @ 16:32:58</span>
-            </div>
-            <div style="font-size: 14px; font-weight: bold; color: #f2efe9; margin-bottom: 4px;">Process Crash Detected</div>
-            <div style="font-size: 13px; color: #d1d5db; font-family: monospace; background: #0b0d10; padding: 8px; border-radius: 4px;">Detected unclean exit of previous worker PID 469779 after step &quot;pkg:marked:mutation_before&quot;. Recovering from durable checkpoint.</div>
-          </div>
+      <div style="display: flex; align-items: center; gap: 12px; background: rgba(16, 185, 129, 0.08); border-left: 4px solid #10b981; padding: 16px; border-radius: 4px;">
+         <div>
+           <strong style="color: #10b981; font-size: 14px; display: block; margin-bottom: 4px;">Zero failures recorded on this shift</strong>
+           <span style="color: #9aa3b2; font-size: 13px;">Ledger verified 43 events with zero anomalies or unrecovered crashes.</span>
+         </div>
+       </div>
     </section>
 
     <!-- D) "Needs You" PR & Refusal Queue -->
@@ -313,7 +311,7 @@
               </div>
               <div style="background: #0b0d10; padding: 8px 12px; border-radius: 4px; border: 1px solid #242a34;">
                 <span style="color: #9aa3b2; display: block; font-size: 11px;">SONARQUBE GATE</span>
-                <strong style="color: #f2efe9; font-family: monospace;">UNCONFIGURED</strong>
+                <strong style="color: #f2efe9; font-family: monospace;">OK</strong>
               </div>
             </div>
             <div style="font-size: 13px; color: #d1d5db; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px; border-left: 3px solid #f59e0b;">
@@ -339,7 +337,7 @@
               </div>
               <div style="background: #0b0d10; padding: 8px 12px; border-radius: 4px; border: 1px solid #242a34;">
                 <span style="color: #9aa3b2; display: block; font-size: 11px;">SONARQUBE GATE</span>
-                <strong style="color: #f2efe9; font-family: monospace;">UNCONFIGURED</strong>
+                <strong style="color: #f2efe9; font-family: monospace;">OK</strong>
               </div>
             </div>
             <div style="font-size: 13px; color: #d1d5db; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px; border-left: 3px solid #f59e0b;">
@@ -365,7 +363,7 @@
               </div>
               <div style="background: #0b0d10; padding: 8px 12px; border-radius: 4px; border: 1px solid #242a34;">
                 <span style="color: #9aa3b2; display: block; font-size: 11px;">SONARQUBE GATE</span>
-                <strong style="color: #f2efe9; font-family: monospace;">UNCONFIGURED</strong>
+                <strong style="color: #f2efe9; font-family: monospace;">OK</strong>
               </div>
             </div>
             <div style="font-size: 13px; color: #d1d5db; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px; border-left: 3px solid #f59e0b;">
@@ -389,7 +387,7 @@
       </div>
       <details style="background: #0b0d10; border: 1px solid var(--border); border-radius: 6px; padding: 12px;">
         <summary style="cursor: pointer; font-family: ui-monospace, monospace; font-size: 13px; color: var(--sky);">Show Voice Briefing Transcript</summary>
-        <p style="margin-top: 12px; font-size: 14px; color: #d1d5db; line-height: 1.6; white-space: pre-wrap;">Good morning. Here is your Handover Morning Briefing for shift shift-live-001 on repository /workspace/nightproof-target, running for 1 minutes. NightProof achieved a Trust Score of 85 out of 100, with cryptographic ledger integrity verified across 41 events. We successfully handled 1 SIGKILL crash recovery event with zero duplicate steps. We successfully upgraded and prepared pull request ready branches for 3 packages: marked, ms, bytes. All candidate upgrades passed rigorous mutation testing and SonarQube quality gates. Review commands and detailed refusal reasons are ready in your needs-you queue. Have a productive day.</p>
+        <p style="margin-top: 12px; font-size: 14px; color: #d1d5db; line-height: 1.6; white-space: pre-wrap;">Good morning. Here is your Handover Morning Briefing for shift shift-overnight-001 on repository /workspace/nightproof-target, running for 380 minutes. NightProof achieved a Trust Score of 100 out of 100, with cryptographic ledger integrity verified across 43 events. Zero crashes were detected during this shift. We successfully upgraded and prepared pull request ready branches for 3 packages: marked, ms, bytes. All candidate upgrades passed rigorous mutation testing and SonarQube quality gates. Review commands and detailed refusal reasons are ready in your needs-you queue. Have a productive day.</p>
       </details>
     </section>
 
@@ -432,15 +430,15 @@
   <g transform="translate(285, 10)">
     <rect width="265" height="290" class="panel" />
     <text x="16" y="28" class="panel-header">02 / PULL THE PLUG</text>
-    <text x="16" y="55" class="title">SIGKILL / Crash Handled</text>
+    <text x="16" y="55" class="title">0 Crashes Detected</text>
 
     <rect x="16" y="75" width="233" height="60" fill="#222730" rx="4" />
     <text x="28" y="100" class="stat-label">Previous Process:</text>
-    <text x="28" y="122" class="title" fill="#ef4444">PID 469779</text>
+    <text x="28" y="122" class="title" fill="#ef4444">PID --</text>
 
     <rect x="16" y="145" width="233" height="60" fill="#222730" rx="4" />
     <text x="28" y="170" class="stat-label">Last Saved Checkpoint:</text>
-    <text x="28" y="192" class="title" fill="#f59e0b">pkg:marked:mutation_before</text>
+    <text x="28" y="192" class="title" fill="#f59e0b">Startup</text>
 
     <text x="16" y="255" class="caption">State preserved instantly via</text>
     <text x="16" y="270" class="caption">atomic JSON ledger flush.</text>
@@ -454,7 +452,7 @@
 
     <rect x="16" y="75" width="233" height="60" fill="#222730" rx="4" />
     <text x="28" y="100" class="stat-label">Crashes Recovered:</text>
-    <text x="28" y="192" class="stat-val" fill="#38bdf8">1</text>
+    <text x="28" y="192" class="stat-val" fill="#38bdf8">0</text>
 
     <rect x="16" y="145" width="233" height="60" fill="#222730" rx="4" />
     <text x="28" y="170" class="stat-label">Tirion Fixer Interventions:</text>
@@ -472,7 +470,7 @@
 
     <rect x="16" y="75" width="243" height="60" fill="#222730" rx="4" />
     <text x="28" y="100" class="stat-label">Trust Score / 100:</text>
-    <text x="28" y="122" class="stat-val" fill="#f59e0b">85 / 100</text>
+    <text x="28" y="122" class="stat-val" fill="#f59e0b">100 / 100</text>
 
     <rect x="16" y="145" width="243" height="60" fill="#222730" rx="4" />
     <text x="28" y="170" class="stat-label">Upgraded vs Refused:</text>
@@ -487,7 +485,7 @@
 
     <!-- G) Per-Agent Timeline -->
     <section>
-      <h2>📜 Per-Agent Timeline (41 Events)</h2>
+      <h2>📜 Per-Agent Timeline (43 Events)</h2>
       <div class="filter-bar">
         <button class="filter-btn active" onclick="filterTimeline('All')">All Agents</button>
         <button class="filter-btn" onclick="filterTimeline('ScoutAgent')">ScoutAgent</button>
@@ -510,290 +508,304 @@
           <tbody id="timelineBody">
             <tr data-agent="Orchestrator" style="">
         <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">1</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:32:52</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:33</td>
         <td><span class="badge badge-normal">Orchestrator</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">shift.started</td>
-        <td style="color: #f2efe9; font-size: 13px;">Started NightProof shift shift-live-001 on /workspace/nightproof-target</td>
+        <td style="color: #f2efe9; font-size: 13px;">Started NightProof shift shift-overnight-001 on /workspace/nightproof-target</td>
       </tr>
 <tr data-agent="ScoutAgent" style="">
         <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">2</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:32:52</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:33</td>
         <td><span class="badge badge-normal">ScoutAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.started</td>
         <td style="color: #f2efe9; font-size: 13px;">Starting scout agent in /workspace/nightproof-target</td>
       </tr>
 <tr data-agent="ScoutAgent" style="">
         <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">3</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:32:52</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:34</td>
         <td><span class="badge badge-normal">ScoutAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">scout.completed</td>
-        <td style="color: #f2efe9; font-size: 13px;">Scout completed: found 3 candidate packages. Sonar status: UNCONFIGURED</td>
+        <td style="color: #f2efe9; font-size: 13px;">Scout completed: found 3 candidate packages. Sonar status: OK</td>
       </tr>
 <tr data-agent="ScoutAgent" style="">
         <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">4</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:32:52</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:34</td>
         <td><span class="badge badge-normal">ScoutAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
         <td style="color: #f2efe9; font-size: 13px;">Scout agent completed successfully.</td>
       </tr>
 <tr data-agent="MutationProverAgent" style="">
         <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">5</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:32:54</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:34</td>
         <td><span class="badge badge-normal">MutationProverAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.started</td>
         <td style="color: #f2efe9; font-size: 13px;">Running mutation prover for marked (threshold: 0.7)</td>
       </tr>
 <tr data-agent="MutationProverAgent" style="">
         <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">6</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:32:54</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:34</td>
         <td><span class="badge badge-normal">MutationProverAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">mutation.proved</td>
         <td style="color: #f2efe9; font-size: 13px;">Mutation proof passed for marked: score 1 (threshold 0.7)</td>
       </tr>
 <tr data-agent="MutationProverAgent" style="">
         <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">7</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:32:54</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:34</td>
         <td><span class="badge badge-normal">MutationProverAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
         <td style="color: #f2efe9; font-size: 13px;">Mutation prover completed successfully for marked.</td>
       </tr>
-<tr data-agent="Orchestrator" style="background: rgba(239, 68, 68, 0.08); border-left: 3px solid #ef4444;">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">8</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:32:58</td>
-        <td><span class="badge badge-crimson">Orchestrator</span></td>
-        <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">shift.crash_detected</td>
-        <td style="color: #f2efe9; font-size: 13px;">Detected unclean exit of previous worker PID 469779 after step &quot;pkg:marked:mutation_before&quot;. Recovering from durable checkpoint.</td>
-      </tr>
-<tr data-agent="Orchestrator" style="background: rgba(245, 158, 11, 0.08); border-left: 3px solid #f59e0b;">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">9</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:32:58</td>
-        <td><span class="badge badge-amber">Orchestrator</span></td>
-        <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">shift.resumed</td>
-        <td style="color: #f2efe9; font-size: 13px;">Resumed shift shift-live-001 (resume #1, 2 steps already journaled)</td>
-      </tr>
 <tr data-agent="TirionFixerAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">10</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:32:58</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">8</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:34</td>
         <td><span class="badge badge-normal">TirionFixerAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.started</td>
         <td style="color: #f2efe9; font-size: 13px;">Running fixer agent for upgrade of marked from 3.0.8 to 15.0.7</td>
       </tr>
 <tr data-agent="TirionFixerAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">11</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:32:58</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">9</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:35</td>
         <td><span class="badge badge-normal">TirionFixerAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">tirion.invoked</td>
         <td style="color: #f2efe9; font-size: 13px;">Invoking Tirion to fix breaking API changes in marked upgrade.</td>
       </tr>
 <tr data-agent="TirionFixerAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">12</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:12</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">10</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:49</td>
         <td><span class="badge badge-normal">TirionFixerAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">tirion.succeeded</td>
         <td style="color: #f2efe9; font-size: 13px;">Tirion successfully fixed breaking changes for marked upgrade.</td>
       </tr>
 <tr data-agent="TirionFixerAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">13</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:12</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">11</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:49</td>
         <td><span class="badge badge-normal">TirionFixerAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">upgrade.fixed</td>
         <td style="color: #f2efe9; font-size: 13px;">Upgrade fixed by Tirion for marked to 15.0.7.</td>
       </tr>
 <tr data-agent="TirionFixerAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">14</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:12</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">12</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:49</td>
         <td><span class="badge badge-normal">TirionFixerAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
         <td style="color: #f2efe9; font-size: 13px;">Fixer agent completed successfully for marked.</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">15</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:12</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">13</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:49</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.started</td>
         <td style="color: #f2efe9; font-size: 13px;">Running gatekeeper agent validation for marked</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">16</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:12</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">14</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:49</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">gate.passed</td>
         <td style="color: #f2efe9; font-size: 13px;">All quality gates passed successfully for marked upgrade.</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">17</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:13</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">15</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:49</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">pr.prepared</td>
-        <td style="color: #f2efe9; font-size: 13px;">Draft PR payload prepared at /workspace/nightproof/runs/shift-live-001/pr-marked.json</td>
+        <td style="color: #f2efe9; font-size: 13px;">Draft PR payload prepared at /workspace/nightproof/runs/shift-overnight-001/pr-marked.json</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">18</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:13</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">16</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:49</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
         <td style="color: #f2efe9; font-size: 13px;">Gatekeeper agent completed successfully for marked.</td>
       </tr>
 <tr data-agent="MutationProverAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">19</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:13</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">17</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:49</td>
         <td><span class="badge badge-normal">MutationProverAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.started</td>
         <td style="color: #f2efe9; font-size: 13px;">Running mutation prover for ms (threshold: 0.7)</td>
       </tr>
 <tr data-agent="MutationProverAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">20</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:13</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">18</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:50</td>
         <td><span class="badge badge-normal">MutationProverAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">mutation.proved</td>
         <td style="color: #f2efe9; font-size: 13px;">Mutation proof passed for ms: score 1 (threshold 0.7)</td>
       </tr>
 <tr data-agent="MutationProverAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">21</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:13</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">19</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:50</td>
         <td><span class="badge badge-normal">MutationProverAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
         <td style="color: #f2efe9; font-size: 13px;">Mutation prover completed successfully for ms.</td>
       </tr>
 <tr data-agent="TirionFixerAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">22</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:13</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">20</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:50</td>
         <td><span class="badge badge-normal">TirionFixerAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.started</td>
         <td style="color: #f2efe9; font-size: 13px;">Running fixer agent for upgrade of ms from 2.1.2 to 2.1.3</td>
       </tr>
 <tr data-agent="TirionFixerAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">23</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:13</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">21</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:50</td>
         <td><span class="badge badge-normal">TirionFixerAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">upgrade.applied</td>
         <td style="color: #f2efe9; font-size: 13px;">Successfully upgraded ms to 2.1.3 and tests passed immediately.</td>
       </tr>
 <tr data-agent="TirionFixerAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">24</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:13</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">22</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:50</td>
         <td><span class="badge badge-normal">TirionFixerAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
         <td style="color: #f2efe9; font-size: 13px;">Fixer agent completed successfully for ms.</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">25</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:13</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">23</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:50</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.started</td>
         <td style="color: #f2efe9; font-size: 13px;">Running gatekeeper agent validation for ms</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">26</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:13</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">24</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:50</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">gate.passed</td>
         <td style="color: #f2efe9; font-size: 13px;">All quality gates passed successfully for ms upgrade.</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">27</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:14</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">25</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:50</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">pr.prepared</td>
-        <td style="color: #f2efe9; font-size: 13px;">Draft PR payload prepared at /workspace/nightproof/runs/shift-live-001/pr-ms.json</td>
+        <td style="color: #f2efe9; font-size: 13px;">Draft PR payload prepared at /workspace/nightproof/runs/shift-overnight-001/pr-ms.json</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">28</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:14</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">26</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:50</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
         <td style="color: #f2efe9; font-size: 13px;">Gatekeeper agent completed successfully for ms.</td>
       </tr>
 <tr data-agent="MutationProverAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">29</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:14</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">27</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:50</td>
         <td><span class="badge badge-normal">MutationProverAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.started</td>
         <td style="color: #f2efe9; font-size: 13px;">Running mutation prover for bytes (threshold: 0.7)</td>
       </tr>
 <tr data-agent="MutationProverAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">30</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:14</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">28</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:51</td>
         <td><span class="badge badge-normal">MutationProverAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">mutation.weak</td>
         <td style="color: #f2efe9; font-size: 13px;">Mutation score 0 below threshold 0.7 for bytes. Survived mutants: 9</td>
       </tr>
 <tr data-agent="MutationProverAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">31</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:33:14</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">29</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:17:51</td>
         <td><span class="badge badge-normal">MutationProverAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">tirion.invoked</td>
         <td style="color: #f2efe9; font-size: 13px;">Invoking Tirion to write stronger unit tests for bytes (survived mutants: 9)</td>
       </tr>
 <tr data-agent="MutationProverAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">32</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:34:21</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">30</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:18:01</td>
         <td><span class="badge badge-normal">MutationProverAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">mutation.proved</td>
         <td style="color: #f2efe9; font-size: 13px;">Mutation proof passed after Tirion test enhancement for bytes: score 1</td>
       </tr>
 <tr data-agent="MutationProverAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">33</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:34:21</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">31</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:18:01</td>
         <td><span class="badge badge-normal">MutationProverAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
         <td style="color: #f2efe9; font-size: 13px;">Mutation prover completed successfully for bytes.</td>
       </tr>
 <tr data-agent="TirionFixerAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">34</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:34:21</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">32</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:18:01</td>
         <td><span class="badge badge-normal">TirionFixerAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.started</td>
         <td style="color: #f2efe9; font-size: 13px;">Running fixer agent for upgrade of bytes from 3.0.0 to 3.1.2</td>
       </tr>
 <tr data-agent="TirionFixerAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">35</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:34:22</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">33</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:18:01</td>
         <td><span class="badge badge-normal">TirionFixerAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">upgrade.applied</td>
         <td style="color: #f2efe9; font-size: 13px;">Successfully upgraded bytes to 3.1.2 and tests passed immediately.</td>
       </tr>
 <tr data-agent="TirionFixerAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">36</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:34:22</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">34</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:18:01</td>
         <td><span class="badge badge-normal">TirionFixerAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
         <td style="color: #f2efe9; font-size: 13px;">Fixer agent completed successfully for bytes.</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">37</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:34:22</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">35</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:18:01</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.started</td>
         <td style="color: #f2efe9; font-size: 13px;">Running gatekeeper agent validation for bytes</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">38</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:34:22</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">36</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:18:02</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">gate.passed</td>
         <td style="color: #f2efe9; font-size: 13px;">All quality gates passed successfully for bytes upgrade.</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">39</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:34:22</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">37</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:18:02</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">pr.prepared</td>
-        <td style="color: #f2efe9; font-size: 13px;">Draft PR payload prepared at /workspace/nightproof/runs/shift-live-001/pr-bytes.json</td>
+        <td style="color: #f2efe9; font-size: 13px;">Draft PR payload prepared at /workspace/nightproof/runs/shift-overnight-001/pr-bytes.json</td>
       </tr>
 <tr data-agent="GatekeeperAgent" style="">
-        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">40</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:34:22</td>
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">38</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">17:18:02</td>
         <td><span class="badge badge-normal">GatekeeperAgent</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
         <td style="color: #f2efe9; font-size: 13px;">Gatekeeper agent completed successfully for bytes.</td>
       </tr>
-<tr data-agent="Orchestrator" style="">
+<tr data-agent="ScoutAgent" style="">
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">39</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">18:51:33</td>
+        <td><span class="badge badge-normal">ScoutAgent</span></td>
+        <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.started</td>
+        <td style="color: #f2efe9; font-size: 13px;">Starting scout agent in /workspace/nightproof-target</td>
+      </tr>
+<tr data-agent="ScoutAgent" style="">
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">40</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">18:51:34</td>
+        <td><span class="badge badge-normal">ScoutAgent</span></td>
+        <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">scout.completed</td>
+        <td style="color: #f2efe9; font-size: 13px;">Scout completed: found 3 candidate packages. Sonar status: OK</td>
+      </tr>
+<tr data-agent="ScoutAgent" style="">
         <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">41</td>
-        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">16:34:22</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">18:51:34</td>
+        <td><span class="badge badge-normal">ScoutAgent</span></td>
+        <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
+        <td style="color: #f2efe9; font-size: 13px;">Scout agent completed successfully.</td>
+      </tr>
+<tr data-agent="Orchestrator" style="">
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">42</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">18:51:34</td>
+        <td><span class="badge badge-normal">Orchestrator</span></td>
+        <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">agent.completed</td>
+        <td style="color: #f2efe9; font-size: 13px;">Overnight patrol cycle #1 at 2026-12-20T18:51:34.441Z — 3 candidates monitored, SonarQube gate: OK (open issues: 0), ledger integrity: OK (41 events verified)</td>
+      </tr>
+<tr data-agent="Orchestrator" style="">
+        <td style="font-family: monospace; font-size: 12px; color: #9aa3b2; tabular-nums;">43</td>
+        <td style="font-family: monospace; font-size: 12px; color: #f2efe9; tabular-nums;">23:37:44</td>
         <td><span class="badge badge-normal">Orchestrator</span></td>
         <td style="font-family: monospace; font-size: 12px; color: #38bdf8;">shift.completed</td>
-        <td style="color: #f2efe9; font-size: 13px;">Shift shift-live-001 completed: 3 upgraded, 0 honestly refused, 0 rolled back/failed, 1 crashes recovered.</td>
+        <td style="color: #f2efe9; font-size: 13px;">Shift shift-overnight-001 completed: 3 upgraded, 0 honestly refused, 0 rolled back/failed, 0 crashes recovered.</td>
       </tr>
           </tbody>
         </table>
@@ -802,13 +814,13 @@
 
     <!-- H) Honesty Guarantee Footer -->
     <footer>
-      SHA-256 Ledger Verified • Every metric computed deterministically from runs/shift-live-001/events.jsonl and state.json (Zero LLM fabrication)
+      SHA-256 Ledger Verified • Every metric computed deterministically from runs/shift-overnight-001/events.jsonl and state.json (Zero LLM fabrication)
     </footer>
 
   </div>
 
   <script>
-    const voiceScriptText = "Good morning. Here is your Handover Morning Briefing for shift shift-live-001 on repository /workspace/nightproof-target, running for 1 minutes. NightProof achieved a Trust Score of 85 out of 100, with cryptographic ledger integrity verified across 41 events. We successfully handled 1 SIGKILL crash recovery event with zero duplicate steps. We successfully upgraded and prepared pull request ready branches for 3 packages: marked, ms, bytes. All candidate upgrades passed rigorous mutation testing and SonarQube quality gates. Review commands and detailed refusal reasons are ready in your needs-you queue. Have a productive day.";
+    const voiceScriptText = "Good morning. Here is your Handover Morning Briefing for shift shift-overnight-001 on repository /workspace/nightproof-target, running for 380 minutes. NightProof achieved a Trust Score of 100 out of 100, with cryptographic ledger integrity verified across 43 events. Zero crashes were detected during this shift. We successfully upgraded and prepared pull request ready branches for 3 packages: marked, ms, bytes. All candidate upgrades passed rigorous mutation testing and SonarQube quality gates. Review commands and detailed refusal reasons are ready in your needs-you queue. Have a productive day.";
     let utterance = null;
 
     document.getElementById('playBtn').addEventListener('click', () => {
