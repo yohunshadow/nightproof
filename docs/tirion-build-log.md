@@ -19,3 +19,23 @@ During the live pull-the-plug verification shift (`runs/shift-live-001`), Omega 
 
 1. **Breaking API Remediation (`marked` `3.0.8 -> 15.0.7`)**: Upgrading `marked` broke `src/receipt-markdown.js` (`marked(md)` removed in favor of `marked.parse(md)`). Omega handed the failing test output to Tirion; Tirion patched `src/receipt-markdown.js` live, re-ran tests, and Gatekeeper opened the verified Draft PR branch.
 2. **Weak-Test Strengthening (`bytes` `3.0.0 -> 3.1.2`)**: `MutationProverAgent` detected a 0% mutation kill rate (9/9 survived mutants) on `src/archive-quota.js`. Omega handed the survived mutants to Tirion; Tirion authored stronger unit tests in `test/archive-quota.test.js`, re-proved mutation kills above the 70% threshold, and Gatekeeper opened the verified Draft PR branch.
+
+## SonarQube Cloud Remediation Session (Sanitized)
+
+| # | Milestone | Tirion Session ID | Model | Tool Calls | Status |
+|---|---|---|---|---:|---|
+| 7 | 7. Remediate all SonarQube Cloud findings on `main` (floating promises S9383, `Number.parseFloat`/`Number.parseInt` S7773, locale-aware sort S2871, PATH-sensitive process spawning S4036) | `sess_b056754c8a627d0c` | `gemini-3.5-flash-lite` | 63 | completed (session hit its 20 min time limit after the edits landed; results verified afterwards) |
+
+Tirion replaced every `spawnSync(..., { shell: true })` call with a shared helper, `src/util/safe-exec.ts`. The helper runs commands with argument arrays (`shell: false`) and resolves binaries to absolute paths. After the Tirion session, the helper's search list was tightened to fixed system directories only (`/usr/local/bin`, `/usr/bin`, `/bin`, plus the running Node.js binary's directory), so the inherited `PATH` is never consulted. One test-expectation edit made by Tirion was reverted because it weakened an assertion.
+
+| Check | Before (`80ea811`) | After (`704c79c`) |
+|---|---|---|
+| SonarQube Cloud open issues | 17 | 0 |
+| Security hotspots | 0 | 0 |
+| Quality Gate | `NONE` (first analysis, "Previous version" baseline) | `OK` (PASSED) |
+| Bugs / Vulnerabilities / Code Smells | — | 0 / 0 / 0 |
+| TypeScript (`npx tsc --noEmit`) | clean | clean |
+| Vitest | 17/17 passed | 19/19 passed (incl. 2 new `safe-exec` tests), line coverage 80.17% |
+| Hash-chain ledger `runs/shift-live-001` | valid | valid (41 events verified after the S2871 change) |
+
+Project: https://sonarcloud.io/project/overview?id=yohunshadow_nightproof
