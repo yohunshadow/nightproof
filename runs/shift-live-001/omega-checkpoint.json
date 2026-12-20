@@ -1,0 +1,182 @@
+{
+  "id": "workflow_checkpoint_c9498756-8e5a-4168-8359-2e20b2af3384",
+  "phase": "finished",
+  "superstep": 3,
+  "createdAt": "2026-12-20T16:34:22.358Z",
+  "completedNodeIds": [
+    "start",
+    "scout_phase",
+    "upgrade_phase",
+    "finish"
+  ],
+  "scheduledNodeIds": [
+    "start",
+    "scout_phase",
+    "upgrade_phase",
+    "finish"
+  ],
+  "matchedEdgeIds": [
+    "start-scout-phase",
+    "scout-phase-upgrade-phase",
+    "upgrade-phase-finish"
+  ],
+  "nextNodeIds": [],
+  "state": {
+    "input": {
+      "shiftId": "shift-live-001",
+      "targetPath": "/workspace/nightproof-target"
+    },
+    "nodes": {
+      "start": {
+        "shiftId": "shift-live-001",
+        "targetPath": "/workspace/nightproof-target"
+      },
+      "scout_phase": {
+        "id": "tool_call_85658b32-23d3-4177-b53d-87f627cbd117",
+        "name": "nightproof_scout",
+        "ok": true,
+        "content": {
+          "candidateCount": 3,
+          "candidates": [
+            "marked",
+            "ms",
+            "bytes"
+          ]
+        },
+        "metadata": {
+          "durationMs": 2223
+        }
+      },
+      "upgrade_phase": {
+        "id": "tool_call_5d87abf5-d86e-4478-83ae-c67a10f04c67",
+        "name": "nightproof_process_packages",
+        "ok": true,
+        "content": {
+          "totalCandidates": 3,
+          "upgraded": 3,
+          "refused": 0,
+          "failed": 0,
+          "crashesRecovered": 1,
+          "completedSteps": 10
+        },
+        "metadata": {
+          "durationMs": 84101
+        }
+      },
+      "finish": null
+    },
+    "steps": [
+      {
+        "nodeId": "start",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-20T16:32:52.099Z",
+        "endedAt": "2026-12-20T16:32:52.102Z",
+        "input": {
+          "shiftId": "shift-live-001",
+          "targetPath": "/workspace/nightproof-target"
+        },
+        "output": {
+          "shiftId": "shift-live-001",
+          "targetPath": "/workspace/nightproof-target"
+        }
+      },
+      {
+        "nodeId": "scout_phase",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-20T16:32:52.103Z",
+        "endedAt": "2026-12-20T16:32:54.329Z",
+        "input": {
+          "shiftId": "shift-live-001",
+          "targetPath": "/workspace/nightproof-target"
+        },
+        "output": {
+          "id": "tool_call_85658b32-23d3-4177-b53d-87f627cbd117",
+          "name": "nightproof_scout",
+          "ok": true,
+          "content": {
+            "candidateCount": 3,
+            "candidates": [
+              "marked",
+              "ms",
+              "bytes"
+            ]
+          },
+          "metadata": {
+            "durationMs": 2223
+          }
+        }
+      },
+      {
+        "nodeId": "upgrade_phase",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 2,
+        "startedAt": "2026-12-20T16:32:58.249Z",
+        "endedAt": "2026-12-20T16:34:22.354Z",
+        "input": {
+          "id": "tool_call_85658b32-23d3-4177-b53d-87f627cbd117",
+          "name": "nightproof_scout",
+          "ok": true,
+          "content": {
+            "candidateCount": 3,
+            "candidates": [
+              "marked",
+              "ms",
+              "bytes"
+            ]
+          },
+          "metadata": {
+            "durationMs": 2223
+          }
+        },
+        "output": {
+          "id": "tool_call_5d87abf5-d86e-4478-83ae-c67a10f04c67",
+          "name": "nightproof_process_packages",
+          "ok": true,
+          "content": {
+            "totalCandidates": 3,
+            "upgraded": 3,
+            "refused": 0,
+            "failed": 0,
+            "crashesRecovered": 1,
+            "completedSteps": 10
+          },
+          "metadata": {
+            "durationMs": 84101
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_5d87abf5-d86e-4478-83ae-c67a10f04c67",
+          "name": "nightproof_process_packages",
+          "ok": true,
+          "content": {
+            "totalCandidates": 3,
+            "upgraded": 3,
+            "refused": 0,
+            "failed": 0,
+            "crashesRecovered": 1,
+            "completedSteps": 10
+          },
+          "metadata": {
+            "durationMs": 84101
+          }
+        }
+      },
+      {
+        "nodeId": "finish",
+        "kind": "output",
+        "status": "succeeded",
+        "superstep": 3,
+        "startedAt": "2026-12-20T16:34:22.356Z",
+        "endedAt": "2026-12-20T16:34:22.357Z",
+        "input": null,
+        "output": null
+      }
+    ]
+  },
+  "graphFingerprint": "0ec40310cd086ada2123599183e256156d545fd5330c93313439b5dfcf4987db"
+}

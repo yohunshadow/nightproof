@@ -1,0 +1,548 @@
+{
+  "shiftId": "shift-live-001",
+  "targetPath": "/workspace/nightproof-target",
+  "startedAt": "2026-12-20T16:32:52.088Z",
+  "updatedAt": "2026-12-20T16:34:22.358Z",
+  "status": "completed",
+  "lastPid": 469964,
+  "crashCount": 1,
+  "resumeCount": 1,
+  "crashEvents": [
+    {
+      "detectedAt": "2026-12-20T16:32:58.235Z",
+      "previousPid": 469779,
+      "resumedAt": "2026-12-20T16:32:58.235Z",
+      "lastCompletedStep": "pkg:marked:mutation_before"
+    }
+  ],
+  "candidates": [
+    {
+      "name": "marked",
+      "currentVersion": "3.0.8",
+      "wantedVersion": "15.0.7",
+      "latestVersion": "15.0.7",
+      "severity": "high",
+      "sourceFiles": [
+        "src/receipt-markdown.js"
+      ],
+      "testCommand": "node --test test/receipt-markdown.test.js"
+    },
+    {
+      "name": "ms",
+      "currentVersion": "2.1.2",
+      "wantedVersion": "2.1.3",
+      "latestVersion": "2.1.3",
+      "severity": "moderate",
+      "sourceFiles": [
+        "src/ttl.js"
+      ],
+      "testCommand": "node --test test/ttl.test.js"
+    },
+    {
+      "name": "bytes",
+      "currentVersion": "3.0.0",
+      "wantedVersion": "3.1.2",
+      "latestVersion": "3.1.2",
+      "severity": "low",
+      "sourceFiles": [
+        "src/archive-quota.js"
+      ],
+      "testCommand": "node --test test/archive-quota.test.js"
+    }
+  ],
+  "work": {
+    "marked": {
+      "candidate": {
+        "name": "marked",
+        "currentVersion": "3.0.8",
+        "wantedVersion": "15.0.7",
+        "latestVersion": "15.0.7",
+        "severity": "high",
+        "sourceFiles": [
+          "src/receipt-markdown.js"
+        ],
+        "testCommand": "node --test test/receipt-markdown.test.js"
+      },
+      "status": "completed",
+      "completedSteps": [
+        "mutation_before",
+        "upgrade",
+        "gatekeeper"
+      ],
+      "tirionSessions": [
+        "sess_f66eb3141467debb"
+      ],
+      "updatedAt": "2026-12-20T16:33:13.021Z",
+      "mutationBefore": {
+        "packageName": "marked",
+        "totalMutants": 3,
+        "killed": 3,
+        "survived": 0,
+        "score": 1,
+        "threshold": 0.7,
+        "passed": true,
+        "outcomes": [
+          {
+            "id": "src/receipt-markdown.js:4:comparison-lt:1",
+            "file": "src/receipt-markdown.js",
+            "line": 4,
+            "operator": "comparison-lt",
+            "original": "<",
+            "mutated": ">=",
+            "status": "killed"
+          },
+          {
+            "id": "src/receipt-markdown.js:4:logical-or:2",
+            "file": "src/receipt-markdown.js",
+            "line": 4,
+            "operator": "logical-or",
+            "original": "||",
+            "mutated": "&&",
+            "status": "killed"
+          },
+          {
+            "id": "src/receipt-markdown.js:7:arithmetic-div:1",
+            "file": "src/receipt-markdown.js",
+            "line": 7,
+            "operator": "arithmetic-div",
+            "original": " / ",
+            "mutated": " * ",
+            "status": "killed"
+          }
+        ]
+      },
+      "mutationAfter": {
+        "packageName": "marked",
+        "totalMutants": 3,
+        "killed": 3,
+        "survived": 0,
+        "score": 1,
+        "threshold": 0.7,
+        "passed": true,
+        "outcomes": [
+          {
+            "id": "src/receipt-markdown.js:4:comparison-lt:1",
+            "file": "src/receipt-markdown.js",
+            "line": 4,
+            "operator": "comparison-lt",
+            "original": "<",
+            "mutated": ">=",
+            "status": "killed"
+          },
+          {
+            "id": "src/receipt-markdown.js:4:logical-or:2",
+            "file": "src/receipt-markdown.js",
+            "line": 4,
+            "operator": "logical-or",
+            "original": "||",
+            "mutated": "&&",
+            "status": "killed"
+          },
+          {
+            "id": "src/receipt-markdown.js:7:arithmetic-div:1",
+            "file": "src/receipt-markdown.js",
+            "line": 7,
+            "operator": "arithmetic-div",
+            "original": " / ",
+            "mutated": " * ",
+            "status": "killed"
+          }
+        ]
+      },
+      "sonarGate": {
+        "projectKey": "unconfigured",
+        "live": false,
+        "status": "UNCONFIGURED",
+        "openIssues": 0,
+        "issues": [],
+        "checkedAt": "2026-12-20T16:33:12.997Z",
+        "note": "Set SONAR_PROJECT_KEY to enable live SonarQube Cloud gating."
+      },
+      "branchName": "nightproof/upgrade-marked",
+      "prPayloadPath": "/workspace/nightproof/runs/shift-live-001/pr-marked.json"
+    },
+    "ms": {
+      "candidate": {
+        "name": "ms",
+        "currentVersion": "2.1.2",
+        "wantedVersion": "2.1.3",
+        "latestVersion": "2.1.3",
+        "severity": "moderate",
+        "sourceFiles": [
+          "src/ttl.js"
+        ],
+        "testCommand": "node --test test/ttl.test.js"
+      },
+      "status": "completed",
+      "completedSteps": [
+        "mutation_before",
+        "upgrade",
+        "gatekeeper"
+      ],
+      "tirionSessions": [],
+      "updatedAt": "2026-12-20T16:33:14.024Z",
+      "mutationBefore": {
+        "packageName": "ms",
+        "totalMutants": 5,
+        "killed": 5,
+        "survived": 0,
+        "score": 1,
+        "threshold": 0.7,
+        "passed": true,
+        "outcomes": [
+          {
+            "id": "src/ttl.js:5:comparison-neq:1",
+            "file": "src/ttl.js",
+            "line": 5,
+            "operator": "comparison-neq",
+            "original": "!==",
+            "mutated": "===",
+            "status": "killed"
+          },
+          {
+            "id": "src/ttl.js:5:comparison-lte:2",
+            "file": "src/ttl.js",
+            "line": 5,
+            "operator": "comparison-lte",
+            "original": "<=",
+            "mutated": ">",
+            "status": "killed"
+          },
+          {
+            "id": "src/ttl.js:5:logical-or:3",
+            "file": "src/ttl.js",
+            "line": 5,
+            "operator": "logical-or",
+            "original": "||",
+            "mutated": "&&",
+            "status": "killed"
+          },
+          {
+            "id": "src/ttl.js:8:arithmetic-mul:1",
+            "file": "src/ttl.js",
+            "line": 8,
+            "operator": "arithmetic-mul",
+            "original": " * ",
+            "mutated": " / ",
+            "status": "killed"
+          },
+          {
+            "id": "src/ttl.js:9:comparison-gt:1",
+            "file": "src/ttl.js",
+            "line": 9,
+            "operator": "comparison-gt",
+            "original": ">",
+            "mutated": "<=",
+            "status": "killed"
+          }
+        ]
+      },
+      "mutationAfter": {
+        "packageName": "ms",
+        "totalMutants": 5,
+        "killed": 5,
+        "survived": 0,
+        "score": 1,
+        "threshold": 0.7,
+        "passed": true,
+        "outcomes": [
+          {
+            "id": "src/ttl.js:5:comparison-neq:1",
+            "file": "src/ttl.js",
+            "line": 5,
+            "operator": "comparison-neq",
+            "original": "!==",
+            "mutated": "===",
+            "status": "killed"
+          },
+          {
+            "id": "src/ttl.js:5:comparison-lte:2",
+            "file": "src/ttl.js",
+            "line": 5,
+            "operator": "comparison-lte",
+            "original": "<=",
+            "mutated": ">",
+            "status": "killed"
+          },
+          {
+            "id": "src/ttl.js:5:logical-or:3",
+            "file": "src/ttl.js",
+            "line": 5,
+            "operator": "logical-or",
+            "original": "||",
+            "mutated": "&&",
+            "status": "killed"
+          },
+          {
+            "id": "src/ttl.js:8:arithmetic-mul:1",
+            "file": "src/ttl.js",
+            "line": 8,
+            "operator": "arithmetic-mul",
+            "original": " * ",
+            "mutated": " / ",
+            "status": "killed"
+          },
+          {
+            "id": "src/ttl.js:9:comparison-gt:1",
+            "file": "src/ttl.js",
+            "line": 9,
+            "operator": "comparison-gt",
+            "original": ">",
+            "mutated": "<=",
+            "status": "killed"
+          }
+        ]
+      },
+      "sonarGate": {
+        "projectKey": "unconfigured",
+        "live": false,
+        "status": "UNCONFIGURED",
+        "openIssues": 0,
+        "issues": [],
+        "checkedAt": "2026-12-20T16:33:13.994Z",
+        "note": "Set SONAR_PROJECT_KEY to enable live SonarQube Cloud gating."
+      },
+      "branchName": "nightproof/upgrade-ms",
+      "prPayloadPath": "/workspace/nightproof/runs/shift-live-001/pr-ms.json"
+    },
+    "bytes": {
+      "candidate": {
+        "name": "bytes",
+        "currentVersion": "3.0.0",
+        "wantedVersion": "3.1.2",
+        "latestVersion": "3.1.2",
+        "severity": "low",
+        "sourceFiles": [
+          "src/archive-quota.js"
+        ],
+        "testCommand": "node --test test/archive-quota.test.js"
+      },
+      "status": "completed",
+      "completedSteps": [
+        "mutation_before",
+        "upgrade",
+        "gatekeeper"
+      ],
+      "tirionSessions": [
+        "sess_1073ee111f545fbd"
+      ],
+      "updatedAt": "2026-12-20T16:34:22.353Z",
+      "mutationBefore": {
+        "packageName": "bytes",
+        "totalMutants": 9,
+        "killed": 9,
+        "survived": 0,
+        "score": 1,
+        "threshold": 0.7,
+        "passed": true,
+        "outcomes": [
+          {
+            "id": "src/archive-quota.js:5:comparison-eq:1",
+            "file": "src/archive-quota.js",
+            "line": 5,
+            "operator": "comparison-eq",
+            "original": "===",
+            "mutated": "!==",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:5:comparison-lt:2",
+            "file": "src/archive-quota.js",
+            "line": 5,
+            "operator": "comparison-lt",
+            "original": "<",
+            "mutated": ">=",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:5:logical-or:3",
+            "file": "src/archive-quota.js",
+            "line": 5,
+            "operator": "logical-or",
+            "original": "||",
+            "mutated": "&&",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:6:boolean-false:1",
+            "file": "src/archive-quota.js",
+            "line": 6,
+            "operator": "boolean-false",
+            "original": "false",
+            "mutated": "true",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:8:comparison-eq:1",
+            "file": "src/archive-quota.js",
+            "line": 8,
+            "operator": "comparison-eq",
+            "original": "===",
+            "mutated": "!==",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:8:arithmetic-mul:2",
+            "file": "src/archive-quota.js",
+            "line": 8,
+            "operator": "arithmetic-mul",
+            "original": " * ",
+            "mutated": " / ",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:9:arithmetic-add:1",
+            "file": "src/archive-quota.js",
+            "line": 9,
+            "operator": "arithmetic-add",
+            "original": " + ",
+            "mutated": " - ",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:10:comparison-lte:1",
+            "file": "src/archive-quota.js",
+            "line": 10,
+            "operator": "comparison-lte",
+            "original": "<=",
+            "mutated": ">",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:13:arithmetic-sub:1",
+            "file": "src/archive-quota.js",
+            "line": 13,
+            "operator": "arithmetic-sub",
+            "original": " - ",
+            "mutated": " + ",
+            "status": "killed"
+          }
+        ]
+      },
+      "mutationAfter": {
+        "packageName": "bytes",
+        "totalMutants": 9,
+        "killed": 9,
+        "survived": 0,
+        "score": 1,
+        "threshold": 0.7,
+        "passed": true,
+        "outcomes": [
+          {
+            "id": "src/archive-quota.js:5:comparison-eq:1",
+            "file": "src/archive-quota.js",
+            "line": 5,
+            "operator": "comparison-eq",
+            "original": "===",
+            "mutated": "!==",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:5:comparison-lt:2",
+            "file": "src/archive-quota.js",
+            "line": 5,
+            "operator": "comparison-lt",
+            "original": "<",
+            "mutated": ">=",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:5:logical-or:3",
+            "file": "src/archive-quota.js",
+            "line": 5,
+            "operator": "logical-or",
+            "original": "||",
+            "mutated": "&&",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:6:boolean-false:1",
+            "file": "src/archive-quota.js",
+            "line": 6,
+            "operator": "boolean-false",
+            "original": "false",
+            "mutated": "true",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:8:comparison-eq:1",
+            "file": "src/archive-quota.js",
+            "line": 8,
+            "operator": "comparison-eq",
+            "original": "===",
+            "mutated": "!==",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:8:arithmetic-mul:2",
+            "file": "src/archive-quota.js",
+            "line": 8,
+            "operator": "arithmetic-mul",
+            "original": " * ",
+            "mutated": " / ",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:9:arithmetic-add:1",
+            "file": "src/archive-quota.js",
+            "line": 9,
+            "operator": "arithmetic-add",
+            "original": " + ",
+            "mutated": " - ",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:10:comparison-lte:1",
+            "file": "src/archive-quota.js",
+            "line": 10,
+            "operator": "comparison-lte",
+            "original": "<=",
+            "mutated": ">",
+            "status": "killed"
+          },
+          {
+            "id": "src/archive-quota.js:13:arithmetic-sub:1",
+            "file": "src/archive-quota.js",
+            "line": 13,
+            "operator": "arithmetic-sub",
+            "original": " - ",
+            "mutated": " + ",
+            "status": "killed"
+          }
+        ]
+      },
+      "sonarGate": {
+        "projectKey": "unconfigured",
+        "live": false,
+        "status": "UNCONFIGURED",
+        "openIssues": 0,
+        "issues": [],
+        "checkedAt": "2026-12-20T16:34:22.332Z",
+        "note": "Set SONAR_PROJECT_KEY to enable live SonarQube Cloud gating."
+      },
+      "branchName": "nightproof/upgrade-bytes",
+      "prPayloadPath": "/workspace/nightproof/runs/shift-live-001/pr-bytes.json"
+    }
+  },
+  "completedStepKeys": [
+    "scout",
+    "pkg:marked:mutation_before",
+    "pkg:marked:upgrade",
+    "pkg:marked:gatekeeper",
+    "pkg:ms:mutation_before",
+    "pkg:ms:upgrade",
+    "pkg:ms:gatekeeper",
+    "pkg:bytes:mutation_before",
+    "pkg:bytes:upgrade",
+    "pkg:bytes:gatekeeper"
+  ],
+  "sonarBaseline": {
+    "projectKey": "unconfigured",
+    "live": false,
+    "status": "UNCONFIGURED",
+    "openIssues": 0,
+    "issues": [],
+    "checkedAt": "2026-12-20T16:32:52.827Z",
+    "note": "Set SONAR_PROJECT_KEY to enable live SonarQube Cloud gating."
+  }
+}

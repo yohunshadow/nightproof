@@ -276,8 +276,9 @@ export function compileHandover(runDir: string, shiftId: string): HandoverSummar
   }
   if (provedScores.length > 0) {
     const avgScore = provedScores.reduce((a, b) => a + b, 0) / provedScores.length;
-    // score is 0..100 percentage. 45 pts max.
-    mutationProofPts = Math.round((avgScore / 100) * 45);
+    // Normalize score whether expressed as 0..1 ratio or 0..100 percentage (45 pts max)
+    const normalizedScore = avgScore <= 1 ? avgScore : avgScore / 100;
+    mutationProofPts = Math.round(normalizedScore * 45);
   } else if (totalCandidates === 0) {
     // If no candidates, give baseline credit or 0
     mutationProofPts = 0;

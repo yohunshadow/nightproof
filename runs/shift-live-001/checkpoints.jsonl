@@ -1,0 +1,5 @@
+{"savedAt":"2026-12-20T16:32:52.103Z","checkpointId":"workflow_checkpoint_c69030b8-750e-4973-93b4-b4d88ffd7fc3","superstep":0,"phase":"after_superstep","completedNodeIds":["start"]}
+{"savedAt":"2026-12-20T16:32:54.330Z","checkpointId":"workflow_checkpoint_44a1fc1d-0c6f-4e09-9886-9ae0e08eea8c","superstep":1,"phase":"after_superstep","completedNodeIds":["start","scout_phase"]}
+{"savedAt":"2026-12-20T16:34:22.356Z","checkpointId":"workflow_checkpoint_15b4206f-f0c7-4aac-942a-b7c4c69503db","superstep":2,"phase":"after_superstep","completedNodeIds":["start","scout_phase","upgrade_phase"]}
+{"savedAt":"2026-12-20T16:34:22.358Z","checkpointId":"workflow_checkpoint_08cfbc00-f7b5-4589-a4db-24f879928e57","superstep":3,"phase":"after_superstep","completedNodeIds":["start","scout_phase","upgrade_phase","finish"]}
+{"savedAt":"2026-12-20T16:34:22.358Z","checkpointId":"workflow_checkpoint_c9498756-8e5a-4168-8359-2e20b2af3384","superstep":3,"phase":"finished","completedNodeIds":["start","scout_phase","upgrade_phase","finish"]}
