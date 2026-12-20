@@ -135,3 +135,16 @@ export interface ShiftState {
   completedStepKeys: string[];
   sonarBaseline?: SonarGateReport;
 }
+
+export interface ShiftRunOptions {
+  targetPath: string;
+  runsRoot: string;
+  shiftId?: string;
+  resume?: boolean;
+  sonarProjectKey?: string;
+  sonarToken?: string;
+  minMutationScore?: number;
+  durationHours?: number;
+  tirionDryRun?: boolean;
+  stepDelayMs?: number;
+}
