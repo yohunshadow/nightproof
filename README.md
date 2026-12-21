@@ -1,5 +1,9 @@
 # NightProof
 
+**Live Morning Report (The Handover):** https://nightproof-delta.vercel.app  
+**Demo Video (1:58):** https://youtu.be/6H967VthhMY  
+**SonarQube Cloud (Quality Gate Passed):** https://sonarcloud.io/project/overview?id=yohunshadow_nightproof
+
 **Crash-safe overnight dependency upgrade & mutation-proof multi-agent crew** — built with **Sonar Tirion**, **Future AGI Omega 1.8.3**, and **SonarQube Cloud** for the WeMakeDevs Night Shift Hackathon.
 
 > Every engineering team hates Dependabot PR spam that nobody trusts enough to merge. **NightProof** upgrades outdated/vulnerable dependencies one by one while you sleep, **proves** with deterministic mutation testing that your test suite actually catches regressions, hands breaking changes and weak tests to **Tirion**, gates every branch on **SonarQube Cloud**, and hands you **The Handover** in the morning — honestly reporting every crash, refusal, and rollback.
