@@ -416,7 +416,7 @@ export function mountHeroProofCore(stage: HTMLElement, trustScore: number): void
   resize();
 
   // Redraw backdrop once web fonts finish loading
-  document.fonts?.ready.then(() => {
+  void document.fonts?.ready.then(() => {
     drawBackdrop(bdCanvas, cam.aspect, "NIGHTPROOF");
     bdTex.needsUpdate = true;
   });

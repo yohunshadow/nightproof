@@ -78,6 +78,6 @@ const banner = [
 fs.writeFileSync(outfile, banner + code, "utf8");
 fs.writeFileSync(
   path.join(root, "src/report/crew/crew-bundle.meta.json"),
-  JSON.stringify({ bloub: bloubPkg.version, react: reactPkg.version, three: threePkg.version, inputs: inputs.sort() }, null, 2) + "\n",
+  JSON.stringify({ bloub: bloubPkg.version, react: reactPkg.version, three: threePkg.version, inputs: inputs.sort((a, b) => a.localeCompare(b)) }, null, 2) + "\n",
 );
 console.log("Wrote " + path.relative(root, outfile) + " (" + (banner.length + code.length) + " bytes) from " + deps);

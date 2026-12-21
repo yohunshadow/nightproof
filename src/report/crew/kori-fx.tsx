@@ -23,7 +23,7 @@ function scramble(el: HTMLElement) {
     const k = Math.min(1, (now - t0) / D);
     for (const [n, s] of nodes) {
       const rv = Math.floor(s.length * k);
-      n.nodeValue = s.slice(0, rv) + s.slice(rv).replace(/[^\s]/g, () => GLYPHS[(Math.random() * GLYPHS.length) | 0]);
+      n.nodeValue = s.slice(0, rv) + s.slice(rv).replace(/[^\s]/g, () => GLYPHS[Math.trunc(Math.random() * GLYPHS.length)]);
     }
     if (k < 1) requestAnimationFrame(tick);
     else {
@@ -413,7 +413,7 @@ export function initKoriInteractions(): void {
       return m + ":" + String(sec).padStart(2, "0");
     };
 
-    const audioDuration = () => (audio && Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : NaN);
+    const audioDuration = () => (audio && Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : Number.NaN);
 
     const renderProgress = (cur: number, total: number) => {
       if (elapsedEl) elapsedEl.textContent = fmt(cur);
@@ -601,7 +601,7 @@ export function initKoriInteractions(): void {
       }
       if (state === "ended" || audio.ended) audio.currentTime = 0;
       const attempt = audio.play();
-      if (attempt && typeof attempt.catch === "function") {
+      if (attempt instanceof Promise) {
         attempt.catch((err: unknown) => {
           const name = (err as { name?: string })?.name || "";
           // NotAllowedError = autoplay policy; keep the studio audio available for the next click.

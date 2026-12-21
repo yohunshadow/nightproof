@@ -26,7 +26,12 @@ if (!fs.existsSync(textPath)) {
   process.exit(1);
 }
 
-const edgeCandidates = ["edge-tts", path.join(os.homedir(), ".local/bin/edge-tts")];
+const edgeCandidates = [
+  process.env.EDGE_TTS_BIN,
+  path.join(os.homedir(), ".local/bin/edge-tts"),
+  "/usr/local/bin/edge-tts",
+  "/usr/bin/edge-tts",
+].filter(Boolean);
 const edge = edgeCandidates.find((c) => spawnSync(c, ["--version"], { encoding: "utf8" }).status === 0);
 if (!edge) {
   console.error("[voice] edge-tts not found. Install with: uv tool install edge-tts");
@@ -44,7 +49,9 @@ if (tts.status !== 0) {
 // Two-pass loudness normalisation for accurate targeting.
 const target = "I=-16:TP=-1.5:LRA=11";
 const measure = spawnSync("ffmpeg", ["-hide_banner", "-i", raw, "-af", "loudnorm=" + target + ":print_format=json", "-f", "null", "-"], { encoding: "utf8" });
-const jsonMatch = measure.stderr.match(/\{[\s\S]*\}/);
+const jsonStart = measure.stderr.lastIndexOf("\n{");
+const jsonEnd = measure.stderr.lastIndexOf("}");
+const jsonMatch = jsonStart >= 0 && jsonEnd > jsonStart ? [measure.stderr.slice(jsonStart + 1, jsonEnd + 1)] : null;
 let filter = "loudnorm=" + target;
 if (jsonMatch) {
   const m = JSON.parse(jsonMatch[0]);
