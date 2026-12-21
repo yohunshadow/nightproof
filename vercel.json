@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'static report: no install needed'",
+  "buildCommand": "echo 'static report: prebuilt in report/'",
+  "outputDirectory": "report"
+}

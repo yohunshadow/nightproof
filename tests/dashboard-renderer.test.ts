@@ -124,7 +124,8 @@ describe("handover renderers", () => {
 
     expect(comic).toContain("<svg");
     expect(comic).toContain("42100");
-    expect(voice).toContain("shift-demo-001");
+    expect(voice).toContain("demo zero zero one");
+    expect(voice).not.toContain("/workspace");
     expect(md).toContain("What Went Wrong");
     expect(html).toContain("<!DOCTYPE html>");
     expect(html).toContain("THE HANDOVER");
@@ -132,6 +133,24 @@ describe("handover renderers", () => {
     expect(html).toContain("Needs You");
     expect(html).toContain("speechSynthesis");
     expect(html).toContain("voice-briefing.wav");
+    expect(html).toContain('id="np-voice-audio"');
+    expect(html).toContain('id="np-voice-seek"');
+    expect(renderHandoverDashboardHtml(summary, voice, comic)).toContain('src="./voice-briefing.mp3"');
     expect(html).toContain("nightproof/upgrade-ms-2.1.3");
+  });
+});
+
+describe("natural spoken voice briefing", () => {
+  it("is deterministic, conversational, and free of paths or symbols", () => {
+    const summary = sampleSummary();
+    const a = renderVoiceBriefingScript(summary);
+    const b = renderVoiceBriefingScript(summary);
+    expect(a).toBe(b);
+    expect(a.startsWith("Good morning.")).toBe(true);
+    expect(a).not.toMatch(/[\/<>|]/);
+    expect(a).toContain("M S");
+    expect(a).toContain("tax calc");
+    expect(a).toContain("recovered cleanly");
+    expect(a).toContain("held back one upgrade");
   });
 });

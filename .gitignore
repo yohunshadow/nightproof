@@ -5,3 +5,5 @@ coverage/
 .env.*
 *.tmp
 .omega/
+overnight-stdout.log
+.vercel

@@ -74,46 +74,178 @@ export function renderMorningDigestMarkdown(summary: HandoverSummary): string {
   return lines.join("\n");
 }
 
+const ONES = [
+  "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+  "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",
+];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+
+/** Small integers as spoken words so neural TTS reads them smoothly; larger values stay as digits. */
+function spokenNumber(n: number): string {
+  const v = Math.round(n);
+  if (v < 0 || v > 999 || !Number.isFinite(v)) return String(n);
+  if (v < 20) return ONES[v];
+  if (v < 100) {
+    const t = TENS[Math.floor(v / 10)];
+    return v % 10 === 0 ? t : t + "-" + ONES[v % 10];
+  }
+  const rest = v % 100;
+  return ONES[Math.floor(v / 100)] + " hundred" + (rest ? " and " + spokenNumber(rest) : "");
+}
+
+function capitalize(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/** "a, b, and c" — natural spoken list. */
+function spokenList(items: string[]): string {
+  if (items.length <= 1) return items[0] ?? "";
+  if (items.length === 2) return items[0] + " and " + items[1];
+  return items.slice(0, -1).join(", ") + ", and " + items[items.length - 1];
+}
+
+/** Package names pronounced cleanly (e.g. "ms" -> "M S", "tax-calc" -> "tax calc"). */
+function spokenPackage(name: string): string {
+  const clean = name.replace(/^@[^/]+\//, "").replace(/[-_.]+/g, " ").trim();
+  if (/^[a-z]{1,3}$/i.test(clean) && !/[aeiouy]/i.test(clean)) {
+    return clean.toUpperCase().split("").join(" ");
+  }
+  return clean;
+}
+
+/** "shift-overnight-001" -> "overnight zero zero one" (no hyphens or file-like tokens). */
+function spokenShiftId(shiftId: string): string {
+  const parts = shiftId
+    .replace(/^shift[-_]?/i, "")
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((part) => (/^\d+$/.test(part) ? part.split("").map((d) => ONES[Number(d)]).join(" ") : part));
+  return parts.join(" ") || shiftId;
+}
+
+function mutationPercent(score: number): number {
+  return Math.round(score <= 1 ? score * 100 : score);
+}
+
+/**
+ * Spoken morning handover — written to be *heard*: calm, conversational,
+ * no file paths, no symbols, no bullet-point phrasing. Every figure is
+ * derived deterministically from the compiled handover summary.
+ */
 export function renderVoiceBriefingScript(summary: HandoverSummary): string {
-  const durationMin = Math.floor(summary.durationSec / 60);
-  const upgradedCount = summary.counts.upgraded;
-  const refusedCount = summary.counts.refused;
-  const rolledBackCount = summary.counts.rolledBack;
-  const crashes = summary.counts.crashesRecovered;
-  const trust = summary.trustScore;
+  const c = summary.counts;
+  const ready = summary.needsYou.filter((n) => n.decision === "draft_pr_ready");
+  const refused = summary.needsYou.filter((n) => n.decision === "honestly_refused");
+  const rolledBack = summary.needsYou.filter((n) => n.decision === "rolled_back");
+  const hours = Math.floor(summary.durationSec / 3600);
+  const mins = Math.round((summary.durationSec % 3600) / 60);
 
-  const upgradedNames = summary.needsYou
-    .filter((n) => n.decision === "draft_pr_ready")
-    .map((n) => n.packageName)
-    .join(", ");
-
-  const refusedNames = summary.needsYou
-    .filter((n) => n.decision === "honestly_refused" || n.decision === "rolled_back")
-    .map((n) => `${n.packageName} (${n.reason})`)
-    .join("; ");
-
-  let script = `Good morning. Here is your Handover Morning Briefing for shift ${summary.shiftId} on repository ${summary.targetPath}, running for ${durationMin} minutes. `;
-  script += `NightProof achieved a Trust Score of ${trust} out of 100, with cryptographic ledger integrity verified across ${summary.counts.totalEvents} events. `;
-
-  if (crashes > 0) {
-    script += `We successfully handled ${crashes} SIGKILL crash recovery event with zero duplicate steps. `;
-  } else {
-    script += `Zero crashes were detected during this shift. `;
+  const breakingFixed = new Set<string>();
+  const testsStrengthened = new Set<string>();
+  for (const ev of summary.timeline) {
+    if (!ev.packageName) continue;
+    if (ev.kind === "upgrade.fixed") breakingFixed.add(ev.packageName);
+    if (/stronger unit tests/i.test(ev.message)) testsStrengthened.add(ev.packageName);
   }
 
-  if (upgradedCount > 0) {
-    script += `We successfully upgraded and prepared pull request ready branches for ${upgradedCount} packages: ${upgradedNames || "none named"}. `;
+  const sentences: string[] = [];
+
+  // Opening
+  sentences.push("Good morning.");
+  const durationPhrase =
+    hours > 0
+      ? spokenNumber(hours) + (hours === 1 ? " hour" : " hours") + (mins ? " and " + spokenNumber(mins) + " minutes" : "")
+      : spokenNumber(mins) + " minutes";
+  sentences.push(
+    "Here's your NightProof handover for the " + spokenShiftId(summary.shiftId) + " shift. The crew worked through the night for about " + durationPhrase + ", and here's where things stand.",
+  );
+
+  // What got done
+  if (c.upgraded > 0) {
+    const names = spokenList(ready.map((n) => spokenPackage(n.packageName)));
+    sentences.push(
+      "We upgraded " + spokenNumber(c.upgraded) + (c.upgraded === 1 ? " package" : " packages") + (names ? ": " + names : "") + ".",
+    );
+    const scores = ready.map((n) => mutationPercent(n.mutationScore));
+    if (scores.length > 0 && scores.every((s) => s === 100)) {
+      sentences.push(
+        scores.length === 1
+          ? "It passed mutation testing with a one hundred percent kill rate."
+          : "Every one of them passed mutation testing with a one hundred percent kill rate.",
+      );
+    } else if (scores.length > 0) {
+      sentences.push("Mutation kill rates came in between " + spokenNumber(Math.min(...scores)) + " and " + spokenNumber(Math.max(...scores)) + " percent.");
+    }
   } else {
-    script += `No packages were upgraded in this shift. `;
+    sentences.push("No packages were upgraded during this shift.");
   }
 
-  if (refusedCount > 0 || rolledBackCount > 0) {
-    script += `We honestly refused or rolled back ${refusedCount + rolledBackCount} packages: ${refusedNames || "safety check failed"}. `;
-  } else {
-    script += `All candidate upgrades passed rigorous mutation testing and SonarQube quality gates. `;
+  // Tirion's contributions
+  const tirionBits: string[] = [];
+  if (breakingFixed.size > 0) {
+    tirionBits.push("fixed the breaking " + (breakingFixed.size === 1 ? "change" : "changes") + " in " + spokenList([...breakingFixed].map(spokenPackage)));
+  }
+  if (testsStrengthened.size > 0) {
+    tirionBits.push("strengthened the tests for " + spokenList([...testsStrengthened].map(spokenPackage)));
+  }
+  if (tirionBits.length > 0) {
+    sentences.push("Tirion stepped in along the way and " + spokenList(tirionBits) + ".");
+  } else if (c.fixedByTirion > 0) {
+    sentences.push("Tirion stepped in along the way and fixed " + spokenNumber(c.fixedByTirion) + (c.fixedByTirion === 1 ? " upgrade" : " upgrades") + ".");
   }
 
-  script += `Review commands and detailed refusal reasons are ready in your needs-you queue. Have a productive day.`;
+  // Sonar
+  const sonarPassed = /^ok$|pass/i.test(summary.sonarStatus);
+  if (sonarPassed) {
+    sentences.push(
+      summary.openSonarIssues === 0
+        ? "SonarQube Cloud passed its Quality Gate, with zero open issues."
+        : "SonarQube Cloud passed its Quality Gate, with " + spokenNumber(summary.openSonarIssues) + " open " + (summary.openSonarIssues === 1 ? "issue" : "issues") + " noted.",
+    );
+  } else {
+    sentences.push(
+      "SonarQube Cloud did not pass its Quality Gate, and there " + (summary.openSonarIssues === 1 ? "is one open issue" : "are " + spokenNumber(summary.openSonarIssues) + " open issues") + ".",
+    );
+  }
 
-  return script;
+  // Stability
+  if (c.crashesRecovered === 0) {
+    sentences.push("There were no crashes overnight, so nothing needed recovering.");
+  } else {
+    sentences.push(
+      "The shift hit " + spokenNumber(c.crashesRecovered) + (c.crashesRecovered === 1 ? " crash" : " crashes") + ", and each one recovered cleanly from its checkpoint without repeating any steps.",
+    );
+  }
+
+  // Honest refusals / rollbacks
+  const held = [...refused, ...rolledBack];
+  if (held.length > 0) {
+    sentences.push(
+      "We held back " + spokenNumber(held.length) + (held.length === 1 ? " upgrade" : " upgrades") + ", " + spokenList(held.map((n) => spokenPackage(n.packageName))) + ", because " + (held.length === 1 ? "it" : "they") + " didn't meet the safety bar. The reasons are in your review queue.",
+    );
+  }
+
+  // Trust + ledger
+  const events = summary.chainIntegrity.checkedCount || c.totalEvents;
+  if (summary.chainIntegrity.valid) {
+    sentences.push(
+      "Your Trust Score is " + spokenNumber(summary.trustScore) + " out of one hundred, and all " + spokenNumber(events) + " events in the ledger are verified with SHA two fifty-six.",
+    );
+  } else {
+    sentences.push(
+      "Your Trust Score is " + spokenNumber(summary.trustScore) + " out of one hundred. Heads up: the ledger's SHA two fifty-six chain did not verify, so please take a closer look.",
+    );
+  }
+
+  // Close
+  if (ready.length > 0) {
+    sentences.push(
+      capitalize(spokenNumber(ready.length)) + " draft pull " + (ready.length === 1 ? "request is" : "requests are") + " ready for your morning review, with the commands waiting in the Needs You queue.",
+    );
+  } else {
+    sentences.push("There are no draft pull requests waiting this morning.");
+  }
+  sentences.push("That's the handover. Have a great morning.");
+
+  return sentences.join(" ") + "\n";
 }

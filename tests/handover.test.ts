@@ -107,7 +107,8 @@ describe("Handover Morning Report", () => {
     expect(md).toContain("Handover Morning Report");
 
     const voice = renderVoiceBriefingScript(summary);
-    expect(voice).toContain("Handover Morning Briefing");
+    expect(voice).toContain("NightProof handover");
+    expect(voice).not.toContain("/workspace");
 
     const svg = renderCrashComicSvg(summary);
     expect(svg).toContain("<svg");
